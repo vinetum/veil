@@ -1,0 +1,43 @@
+{
+  "name": "veil",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "lint": "oxlint core web gateway eval tests *.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "evaluate": "node eval/evaluate.ts",
+    "bench": "node eval/bench.ts",
+    "gateway": "node gateway/start.ts",
+    "gateway:ollama": "node gateway/start.ts --ollama",
+    "demo:gateway": "node gateway/demo.ts",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run evaluate && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "compromise": "^14.22.1",
+    "fastify": "^5.12.10",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "oxlint": "^1.100.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

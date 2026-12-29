@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env*
+.DS_Store
+Thumbs.db
+coverage/
+*.log
+test-results/
+playwright-report/
+blob-report/
+*.zip
+*.local
+.vite/
+.idea/
+.vscode/
+*.tsbuildinfo

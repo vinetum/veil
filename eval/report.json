@@ -1,0 +1,80 @@
+{
+  "size": 50,
+  "clean": 14,
+  "cleanFlagged": 2,
+  "cleanFalsePositives": 2,
+  "overall": {
+    "tp": 45,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.9,
+    "recall": 0.9,
+    "f1": 0.9
+  },
+  "byType": [
+    {
+      "type": "CREDENTIAL",
+      "tp": 5,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.8333,
+      "recall": 0.8333,
+      "f1": 0.8333
+    },
+    {
+      "type": "SSN",
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "type": "EMAIL",
+      "tp": 10,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.9091,
+      "recall": 0.9091,
+      "f1": 0.9091
+    },
+    {
+      "type": "PHONE",
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "type": "AMOUNT",
+      "tp": 7,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.875,
+      "f1": 0.9333
+    },
+    {
+      "type": "PERSON",
+      "tp": 11,
+      "fp": 3,
+      "fn": 2,
+      "precision": 0.7857,
+      "recall": 0.8462,
+      "f1": 0.8148
+    }
+  ],
+  "balanced": {
+    "correct": 50,
+    "missed": 0,
+    "extra": 0
+  },
+  "strict": {
+    "correct": 49,
+    "missed": 1,
+    "extra": 0
+  }
+}
