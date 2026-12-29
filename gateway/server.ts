@@ -1,11 +1,19 @@
 import Fastify from "fastify";
-import { protect, validateReply } from "../core/protect.ts";
+import { inferLocal } from "./model.ts";
+import {
+  protect,
+  validateReply,
+  replyContext,
+  presets,
+  defaults,
+  type Preset,
+} from "../core/protect.ts";
 import {
   simulate,
   buildRequest,
   type ProviderRequest,
 } from "../core/provider.ts";
-import { InputError } from "../core/detect.ts";
+import { InputError, checkText } from "../core/detect.ts";
 
 export type Provider = {
   label: "simulator" | "ollama";
@@ -71,60 +79,65 @@ export function createGateway(
       properties: {
         prompt: { type: "string" },
         policy: { type: "string", enum: ["balanced", "strict"] },
+        preset: { type: "string", enum: Object.keys(presets) },
       },
     },
   };
   for (const route of ["protect", "chat"]) {
-    server.post<{ Body: { prompt: string; policy: "balanced" | "strict" } }>(
-      "/v1/" + route,
-      { schema },
-      async (req, res) => {
-        let run;
-        try {
-          run = protect(req.body.prompt, req.body.policy);
-        } catch (e) {
-          return res
-            .code(400)
-            .send({
-              error:
-                e instanceof InputError ? e.message : "Unable to check input.",
-            });
-        }
-        const { decision, reason, counts, approved, values } = run;
-        const meta = {
-          decision,
-          reason,
-          counts,
-          matches: run.spans.length,
-          replacements: values.size,
-        };
-        if (approved === undefined) return res.code(422).send(meta);
-        if (route === "protect") return { ...meta, approved };
-        try {
-          const reply = await provider.send(buildRequest(approved));
-          const result = validateReply(reply, values);
-          if (result.error)
-            return res
-              .code(502)
-              .send({ error: "Provider reply failed validation." });
-          return {
-            ...meta,
-            provider: provider.label,
-            reply,
-            missingTokens: result.missing,
-          };
-        } catch {
+    server.post<{
+      Body: { prompt: string; policy: "balanced" | "strict"; preset?: Preset };
+    }>("/v1/" + route, { schema }, async (req, res) => {
+      let run;
+      try {
+        const { prompt, policy, preset = "general" } = req.body;
+        checkText(prompt);
+        run = protect(prompt, policy, [], await inferLocal(prompt), {
+          ...defaults,
+          preset,
+        });
+      } catch (e) {
+        return res.code(400).send({
+          error: e instanceof InputError ? e.message : "Unable to check input.",
+        });
+      }
+      const { decision, reason, counts, approved, values } = run;
+      const meta = {
+        decision,
+        reason,
+        counts,
+        matches: run.spans.length,
+        replacements: values.size,
+      };
+      if (approved === undefined) return res.code(422).send(meta);
+      if (route === "protect") return { ...meta, approved };
+      try {
+        const reply = await provider.send(buildRequest(approved));
+        checkText(reply);
+        const context = replyContext(reply);
+        const result = validateReply(
+          reply,
+          values,
+          context.trim() ? await inferLocal(context) : [],
+        );
+        if (result.error)
           return res
             .code(502)
-            .send({
-              error:
-                provider.label === "ollama"
-                  ? "Check local Ollama and qwen2.5:0.5b. No valid reply received."
-                  : "Simulator unavailable.",
-            });
-        }
-      },
-    );
+            .send({ error: "Provider reply failed validation." });
+        return {
+          ...meta,
+          provider: provider.label,
+          reply,
+          missingTokens: result.missing,
+        };
+      } catch {
+        return res.code(502).send({
+          error:
+            provider.label === "ollama"
+              ? "Check local Ollama and qwen2.5:0.5b. No valid reply received."
+              : "Simulator unavailable.",
+        });
+      }
+    });
   }
   return server;
 }

@@ -1,0 +1,145 @@
+Could you welcome {PERSON:Sanae Morita} to the group?
+The envelope was signed by {PERSON:Óscar Núñez}.
+our new tenant is {PERSON:małgorzata nowak}, moving in saturday
+There was a voicemail from {PERSON:derek o'connell}.
+Please put {PERSON:Tolu Adebayo} and {PERSON:Maeve O’Rourke} on the guest list.
+The repair tech, {PERSON:Min-seo Choi}, was early.
+Say hi to {PERSON:Jean Baptiste Lefèvre} for me!
+La profesora {PERSON:María del Pilar Ruiz} envió la nota.
+Напиши письмо для {PERSON:Дарья Соколова}.
+会议由{PERSON:周欣怡}主持。
+اسمي {PERSON:ليلى منصور}، وهذه رسالتي.
+カルテの氏名は{PERSON:山本健太}です。
+Attn. {PERSON:Nguyễn Thị Minh Anh} — private
+reassign this to {PERSON:samuel okeke} asap
+New account holder = {PERSON:Amir Hossein Rahimi}
+I talked to {PERSON:Rose Grant} about a grant.
+{PERSON:Julia Brooks} is teaching a course on Julia.
+Please save {PERSON:Zainab Musa} as {EMAIL:z.musa+lab@example.net}.
+Reply-all includes <{EMAIL:desk_3@inbox.example.org}> and <{EMAIL:backup@example.com}>.
+{EMAIL:FOO.BAR@EXAMPLE.NET} is no longer monitored.
+The mailbox is {EMAIL:joe+dev-test@qa.example.co.uk}.
+Send a copy to {EMAIL:team's.mail@example.org}, thanks.
+Reach me at {EMAIL:hana at example dot com} instead.
+Call my UK desk on {PHONE:+44 (0)20 7946 0182}.
+The number on the form reads {PHONE:001 202 555 0178}.
+Text me at {PHONE:613-555-0182} tomorrow.
+Rückruf unter {PHONE:+49 30 00000001} erbeten.
+Emergency contact {PERSON:Ann Chen}, {PHONE:(303) 555-0171}.
+Tél. {PHONE:01 00 00 00 00}
+My extension is 23 at {PHONE:+1-415-555-0198}.
+They moved to {ADDRESS:65 Bluejay Drive, Suite 306, Elsewhere, WA 00000} last year.
+Flat address — {ADDRESS:Unit 14, 2 Fable Mews, Bristol BS1 0ZZ}.
+Our forwarding address is {ADDRESS:Post Office Box 409, Sampleton, FL 00000}.
+I work at {ADDRESS:11-3 Greenfield Heights, 5th Floor}.
+Kurznachricht an {ADDRESS:Lindenweg 4, 00000 München}.
+Adresse : {ADDRESS:32 avenue de la Paix, 00000 Paris}.
+La dirección es {ADDRESS:Calle del Ejemplo 14, 2º B, Madrid}.
+Mail can go to {ADDRESS:8B Rose Crescent} or {ADDRESS:9 Cedar Court}.
+Home: {ADDRESS:〒000-0000 大阪府架空市中央町2丁目3番4号}
+Warehouse entrance at {ADDRESS:911 Paper St., Apt #22}.
+Please send a receipt to {ADDRESS:33 Gray Rd} for {AMOUNT:£870}.
+My date of birth was {DOB:3 September 1980}.
+The renewal is due on 2030-04-20. Born {DOB:1994/06/02}.
+DOB={DOB:03.09.78}, blood type unknown.
+Geburtsdatum: {DOB:25.12.1989}
+Cumpleaños de {PERSON:Isabel Torres}: {DOB:14 de febrero de 1990}.
+Use {DOB:1982-02-17} as the birth date on file.
+The subscriber's SSN is {SSN:000-62-4317}.
+Social security no: {SSN:000 90 3345}.
+My SSN reads {SSN:000.35.8021}.
+ssn # {SSN:000- 42- 0013}
+Please delete all instances of {SSN:000706641}.
+Mock payment method {CARD:4000 0566 5566 5556} expiring later.
+Use test Mastercard {CARD:5105-1051-0510-5100} for staging.
+The first card is {CARD:4242424242424242} and the second is {CARD:378282246310005}.
+The savings a/c no. is {BANK:00088411005}.
+My account ending in {BANK:0909} has a fee.
+The bank acct is {BANK:1000-0000-8123}.
+refund to: {BANK:000051239876} (bank account)
+Account #: {BANK:000 228 811 6}
+The IBAN on file is {BANK:DE00 0000 0000 0000 0000 00}.
+Please confirm last four digits of my bank account are {BANK:3219}.
+Direct deposit routing no. {BANK:000003305}.
+Passport ID: {PASSPORT:P0005019} belongs to {PERSON:Aisha Arif}.
+I lost passport no {PASSPORT:AT006001}.
+{PASSPORT:QQ000320} — passport number
+Passeport n° {PASSPORT:XF000070}
+Travel doc: {PASSPORT:N0009304} (passport)
+Renew passport_number={PASSPORT:XB0000389} this week.
+The university issued student ID {STUDENT:K-93024}.
+Please replace enrolment number {STUDENT:UG00270} with {STUDENT:UG00271}.
+Student #: {STUDENT:003-1680}.
+Roll number {STUDENT:DEMO-0412} is on the class list.
+Personnel number {EMPLOYEE:H000058} was deactivated.
+Switch the staff ID from {EMPLOYEE:D02090} to {EMPLOYEE:D03318}.
+My badge reads {EMPLOYEE:M-00816}.
+Employee code: {EMPLOYEE:SYN-80419}, office west.
+Voter ID {IDENTIFIER:TEST064820}.
+His driver's licence is {IDENTIFIER:ZZ000781}.
+We need the national identity number {IDENTIFIER:ZZ-44001}.
+Member ID: {IDENTIFIER:SAMPLE-8110}.
+The resolver uses {IP:192.0.2.200}:53 over UDP.
+Remote peer [{IP:2001:db8:aa::7}]:9443 disconnected.
+Forwarded-For: {IP:198.51.100.245}, {IP:203.0.113.29}
+Host={IP:2001:db8:1:2:3:4:5:6}
+The SSH server moved from {IP:192.0.2.46} to {IP:192.0.2.66}.
+Remove {CREDENTIAL:apiKey="DUMMY_VALUE_ONLY"} from the output.
+Authorization header uses {CREDENTIAL:Bearer EXAMPLE_DISABLED_KEY}.
+Please replace {CREDENTIAL:client_secret = 'REDACTED DEMO'} before running.
+Stored {CREDENTIAL:password: TestValueOnly!} in the notes
+My access token is {CREDENTIAL:DEMO_NONFUNCTIONAL_TOKEN}.
+Auth string {CREDENTIAL:ghp_exampleOnlyNoRealAccess001} should be removed.
+The export includes {CREDENTIAL:private_key: SYNTHETIC_DEMO}.
+The salary band is {AMOUNT:85k}–{AMOUNT:105k} plus stock.
+We refunded {AMOUNT:€3.010,99} to the customer.
+Base compensation equals {AMOUNT:102000} a year.
+Remit {AMOUNT:2,000 CAD} within 30 days.
+The bonus was {AMOUNT:ten thousand dollars}.
+My monthly rent is {AMOUNT:₹ 32,500}.
+Charge {AMOUNT:CHF 6’200.00} to the project.
+I visited {LOCATION:São Paulo} last winter.
+{ORG:Amber Harbor Holdings} operates in {LOCATION:Rotterdam}.
+The guest works at {ORG:atlas ridge partners}.
+I signed the offer from {ORG:Bell & Summit LLP}.
+The museum is in {LOCATION:Ulaanbaatar}, not {LOCATION:Tokyo}.
+Head office — {ORG:Glass Horizon Cooperative}, {LOCATION:Cardiff}.
+A new branch of {ORG:Nova Fern Clinic} opened.
+{PERSON:Sophia Owusu} is a patient at {ORG:Bright Path Hospital}.
+My chart lists an allergy to {MEDICAL:penicillin}.
+Treatment history: diagnosed with {MEDICAL:epilepsy} at age 12.
+Patient has {MEDICAL:type 2 diabetes mellitus}, reviewed today.
+medical record id = {MEDICAL:F-00428}, birth date {DOB:2011-07-05}.
+After the tests I was diagnosed with {MEDICAL:anaemia}.
+My condition is {MEDICAL:asthma}.
+{PERSON:Mila Reed}, MRN {MEDICAL:REC-7001}, was treated for {MEDICAL:pneumonia}.
+Summarize this issue for the release notes.
+Rewrite a Python generator in Rust.
+Show me a small example of a Swift protocol.
+How do Ruby and Perl handle symbols?
+Trace the failed request through HTTP status 502.
+The package version changed from 2.1.0 to 2.1.3.
+Why does the token expire after 300 seconds?
+A new patch ships on 2029-08-16.
+The password is required for every user.
+Open issue BUG-39102 and check the logs.
+We meet every April and October.
+Is it faster to compile Go or Java?
+Compare the months of March and May.
+My desk is made from maple.
+Port 443 is already in use.
+The build uses 4 cores and 8192 MB of RAM.
+Write a story about a city on a hill.
+The function is named Rose.
+The name of this release is Amber.
+Compute the checksum of a byte array.
+Can the student ID field be nullable?
+Explain why a bank account might be inactive.
+Why is a passport needed at the border?
+Describe the difference between asthma and bronchitis in a textbook.
+How do I prevent an empty API key from being submitted?
+Create a regex for validating IPv6.
+Order REF-90211 has three items.
+The invalid test card is 4242 4242 4242 4243.
+The server rejected 300.123.400.999 as an IP.
+A new branch called summer-cleanup was created.

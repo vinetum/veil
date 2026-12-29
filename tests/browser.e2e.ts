@@ -57,7 +57,8 @@ test("review, simulate, selectively reveal, switch policy and reset", async ({
     prompt: await preview.textContent(),
   });
   await button(page, "What changed?").click();
-  await expect(page.getByText("English name heuristic")).toBeVisible();
+  await expect(page.getByText("English name heuristic")).toHaveCount(2);
+  await expect(page.getByText("Local PII model")).toHaveCount(3);
   await button(page, "Simulate reply").click();
   const reply = page.getByRole("textbox", {
     name: "Simulated reply",

@@ -1,0 +1,15 @@
+{
+  "labels": {
+    "eval/fixtures.ts": "50ecb7e4c953b9eed8c3be7fd356ebbaaaf9177f856a36792f76016f50292ad8",
+    "eval/holdout.txt": "a7df3c335ac1936fa5db984cbcf781f110c9892cbfe304b6a37617e7e4e5a4e7",
+    "eval/development.txt": "52a7bd94cf31580039ba32fc38ca44a88fd9b9c9e1e4a50b6005ae9082915300",
+    "eval/fresh.txt": "622531afeda8a3508782cbaec7c69161dcbc205f940b003c8c99adff2fc3b744"
+  },
+  "detector": {
+    "core/model.ts": "c69f1f7e323f8459c9ff61fcbcd7810e46b9850d862a098ca691bdc45297f36c",
+    "core/rules.ts": "7b730555e7b63080870f53fe9074d3294c356f9f44eb2af74eba4692237a7013",
+    "core/context.ts": "946df91dd62d8240162f938847174e75ef6f62aadf6ccb644ddf668c2613807a",
+    "core/detect.ts": "5e83d495a7f0873c67640a1b5a3775fce6f95876af9f0cc1212460a99cf48aa7",
+    "core/protect.ts": "55de4c0312cde79c88da1e2e90c8b330bc363b5fbc5c42399fe7946fb2211d62"
+  }
+}

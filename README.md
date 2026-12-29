@@ -1,90 +1,73 @@
-# Veil
+# Veil V2
 
-Veil highlights sensitive text before you share a prompt with AI. Review exactly what a provider would receive, mask missed phrases, and reveal selected values in a reply. The browser demo uses a simulator. The local HTTP gateway can also run with Ollama.
+Veil runs a local model in a browser worker, masks sensitive text and lets you reveal selected values in a reply. Review the provider preview, correct individual findings and copy the protected text. The browser demo uses a local simulator.
 
-[Open the playground](https://vinetum.github.io/veil/) · [Code walkthrough and demo script](docs/WALKTHROUGH.md) · [Evaluation results](eval/report.json)
+**Experimental. Automatic detection can miss sensitive information. Review the protected text before sharing it. Use fictional examples.**
 
-![The payment reminder in Veil, showing four matches and three unique replacements](docs/demo.png)
+[Open Veil](https://vinetum.github.io/veil/) · [Evaluation](https://vinetum.github.io/veil/#evaluation) · [Architecture](docs/ARCHITECTURE.md) · [Walkthrough](docs/WALKTHROUGH.md)
 
-## Quick start
+![Veil V2 showing a payment reminder with four highlighted matches and three unique replacements](docs/demo.png)
 
-Use Node 24 and npm. The checked-in report lets the playground start immediately after installation.
+## Run locally
+
+Use Node 24 and npm. The model files are included in the repository. No inference account, API key or separate model installation is needed.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the URL Vite prints, usually `http://127.0.0.1:5173/`. The payment reminder has four matches but only three tokens because the name repeats. Click **Simulate reply**, select the person token and choose **Reveal selected**. Switch to **Strict** to see the amount block the request.
+Open [the local playground](http://127.0.0.1:5173/). Try **International** and open **What changed?** to inspect the model and rule matches. In **Payment reminder**, simulate a reply and reveal only the person token. Choose **Financial** to see the amount block the request.
 
-## Architecture
+- **General** blocks detected credentials, SSNs, checksum-valid card patterns, bank account and IBAN patterns, and passports. Other enabled categories are masked.
+- **Financial** also blocks amounts. **Healthcare** adds birth dates and medical findings. **Developer** adds IP addresses and employee IDs. **Strict** adds phone and amount blocks to any preset.
+- **Categories** controls optional masks. **Keep visible** excludes one occurrence. **Mask selection** covers a missed phrase. Blocks cannot be overridden.
 
-- The [React editor](web/) scans and restores text in the tab. Production blocks network connections with `connect-src 'none'`. Veil cannot monitor other apps or intercept ChatGPT.
-- The [TypeScript engine](core/) checks every candidate against the policy before merging overlapping spans. Equal values of the same type share a token within one run. A random suffix helps distinguish runs and provides no authentication.
-- The [simulator](core/provider.ts) receives only the approved prompt. It drafts a reminder or returns a labeled echo or acknowledgement. The [Fastify gateway](gateway/) runs separately from the site.
+## Privacy boundary
 
-## What gets caught
+The browser loads the detector from the same site, scans locally and simulates replies. It has no external inference, analytics or persistent prompt history. The reverse map lives in memory. Editing the prompt invalidates the previous preview, reply and tokens. If the model fails, a warning identifies reduced coverage and rules continue locally.
 
-| Finding | Supported examples or method | Balanced | Strict |
-| --- | --- | --- | --- |
-| Person | Compromise English name heuristic | Mask | Mask |
-| Email | Common ASCII addresses with a dotted domain | Mask | Mask |
-| Phone | Ten US digits, optional 1 or +1, parentheses, spaces, dots or hyphens | Mask | Block |
-| Amount | Numeric $ or USD amounts, including grouped thousands and decimals | Mask | Block |
-| SSN shape | Nine digits, optionally separated in 3-2-4 groups by spaces or hyphens | Block | Block |
-| Credential | Labeled assignments with = or : such as api_key=DEMO_VALUE_ONLY, password, secret or access_token | Block | Block |
-| Manual | Exact selected range in the editor | Mask | Mask |
+**Use fictional data and review every preview.** Misses, deliberately excluded values and context can remain readable. Clipboard history, browser extensions and downstream tools may retain data. Veil cannot ensure anonymity, secure erasure or regulatory compliance. Each prompt and reply is limited to 4,000 UTF-16 units.
 
-Veil passes clean prompts through. A block overrides every mask. Each input and reply must be nonblank and at most 4,000 UTF-16 code units. Invalid input, existing token syntax and scan failures stop the request.
+## Evaluation
 
-## Privacy and limitations
+The [original held-out run](eval/pre-fix.json) on 145 synthetic prompts scored **79.56% F1** with five missed Balanced blocks. Those failures informed the release fixes. All results in the release column are **regression tests on previously reviewed prompts**. No new unseen accuracy estimate is available.
 
-**Use fictional data and review every outgoing prompt.** Missed detections and context such as invoice numbers remain visible. Browser extensions and clipboard history can retain data. External tools have their own data practices.
+| Prompts | Pre-fix F1 | Release F1 | Release precision | Release recall | Missed Balanced blocks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original 50 | 99.01% | 99.01% | 98.04% | 100% | 0 → 0 |
+| Reviewed 308 | 99.20% | 99.20% | 99.36% | 99.04% | 0 → 0 |
+| Former holdout 145 | 79.56% | 84.25% | 83.94% | 84.56% | 5 → 0 |
 
-The reverse map stays in memory. The app does not save prompts or replies in browser storage, URLs, telemetry or request logs. Changing the prompt, marks or policy discards the map and reply. Reset also clears session counts.
+The release blocked all 29 expected high-risk prompts on the 145-prompt set, including the previously partial IBAN. One harmless prompt was blocked. Six labeled values remained at least partly visible in approved previews. Exact-match scores require the correct category and character boundaries.
 
-Veil rejects unknown or malformed tokens and newly detected sensitive text before reveal. It warns about missing tokens. Check the reply carefully, since a valid token can appear in a misleading context. Veil cannot guarantee anonymity or secure erasure.
+[Detection quality and limitations](docs/DETECTION-QUALITY.md) · [Per-category regression results](eval/report.json) · [Mobile preview](docs/mobile.png)
+
+[Newmean PII Small](https://huggingface.co/newmean-ai/pii-small) uses **7.92 MB** for Q4 weights and tokenizer before HTTP compression. [Chromium 161 on macOS arm64](eval/browser.json) measured worker startup at **292.3 / 347.1 ms** p50/p95 across five fresh localhost contexts. Warm model inference measured **7.9 / 12.4 ms** over 250 short prompts. This excludes the 180 ms typing delay, page rendering and policy checks.
+
+Powered by [newmean.ai](https://newmean.ai). See [model licensing and redistribution](docs/ARCHITECTURE.md#model-redistribution).
 
 ## Local gateway
 
-Run `npm run gateway` in one terminal, then `npm run demo:gateway` in another. The demo expects HTTP 200 for a masked email and 422 for a blocked assignment.
+Run `npm run gateway` and, in another terminal, `npm run demo:gateway`. The standalone Fastify server uses the same local detector and a simulator. It accepts trusted loopback clients only.
 
 ```sh
-curl http://127.0.0.1:8787/health
 curl -H 'Content-Type: application/json' http://127.0.0.1:8787/v1/protect \
-  -d '{"prompt":"Send to sample@example.org.","policy":"balanced"}'
-curl -H 'Content-Type: application/json' http://127.0.0.1:8787/v1/chat \
-  -d '{"prompt":"Send to sample@example.org.","policy":"balanced"}'
-curl -i -H 'Content-Type: application/json' http://127.0.0.1:8787/v1/chat \
-  -d '{"prompt":"Call 202-555-0142.","policy":"strict"}'
+  -d '{"prompt":"Send to sample@example.org.","policy":"balanced","preset":"general"}'
 ```
 
-Both POST routes accept only `prompt` and `policy`. Protect returns approved text and decision metadata. Chat returns a validated, still-masked reply with the provider and missing-token count. Neither returns the map. Blocked requests stop before the provider. Invalid input returns 4xx and provider failures return 502.
+`POST /v1/protect` returns approved text and metadata. `POST /v1/chat` returns a validated, masked reply. Both require `prompt` and `policy` and accept an optional `preset`. The map stays private. A block returns 422 before provider dispatch. For local Ollama with `qwen2.5:0.5b` already installed, use `npm run gateway:ollama` instead. See [gateway controls](docs/ARCHITECTURE.md#gateway).
 
-The unauthenticated API binds to `127.0.0.1:8787` for trusted local clients. It checks Host, rejects browser-origin requests and limits traffic to 60 requests per minute with a 32 KiB body cap.
-
-With Ollama and `qwen2.5:0.5b` already installed, stop the simulator gateway and run `npm run gateway:ollama`. The [adapter](gateway/ollama.ts) sends a fixed instruction and the approved prompt to `http://127.0.0.1:11434/api/chat`. It disables streaming and redirects, caps responses at 64 KiB and times out after 15 seconds. CI mocks this transport.
-
-## Verification and evidence
+## Verify and build
 
 ```sh
 npx playwright install chromium
 npm run verify
+npm run tune
 npm run bench
+npm run bench:browser
 ```
 
-`verify` runs `lint`, `typecheck`, `test`, `evaluate`, `build` and `test:e2e` in order. Vitest exercises the core and real loopback routes. Playwright starts and stops a production preview under `/veil/` for desktop and phone Chromium. For manual inspection run `npm run build` followed by `npm run preview`.
+`verify` runs lint, TypeScript, Vitest, evaluation, the production build and Playwright at desktop and phone sizes. `tune` compares sensitivity settings on development data without changing the live detector. The benchmarks measure Node and Chromium separately. The browser benchmark refreshes `eval/browser.json`. Rebuild to include new timing results.
 
-`npm run evaluate` rebuilds [report.json](eval/report.json) from [50 hand-annotated prompts](eval/fixtures.ts). Only the aggregate report is bundled. This is a small synthetic regression set. Real-world accuracy remains unknown.
-
-| Exact category and span | TP | FP | FN | Precision | Recall | F1 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Overall | 45 | 5 | 5 | 90% | 90% | 90% |
-
-Two of 14 clean prompts triggered findings. Balanced made 50/50 correct block decisions and Strict made 49/50. Strict missed “thirty dollars”. A partial span counts as both a false positive and a miss. The report includes per-type results and uses zero for an undefined ratio.
-
-A local run on Node 24.24.0, macOS arm64 measured **0.132 ms p50** and **0.259 ms p95** across 1,000 calls. [The benchmark](eval/bench.ts) warms up twice over the set, then times 20 passes of Balanced `protect` with nearest-rank percentiles. Network, rendering and generation are excluded. Results vary by machine and input.
-
-## GitHub Pages
-
-Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The [workflow](.github/workflows/pages.yml) verifies pull requests. Successful pushes and manual runs on `main` deploy only `dist/` to [vinetum.github.io/veil](https://vinetum.github.io/veil/). Only the deployment job gets Pages and OIDC write access.
+The [GitHub Pages workflow](.github/workflows/pages.yml) checks pull requests and publishes only `dist/` from verified pushes or manual runs on `main`. The production base is `/veil/`. Run `npm run build` followed by `npm run preview` to inspect it locally.

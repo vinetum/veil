@@ -1,0 +1,17 @@
+{
+  "browser": "Chromium 161",
+  "platform": "darwin",
+  "arch": "arm64",
+  "modelBytes": 7112241,
+  "tokenizerBytes": 810589,
+  "initMs": {
+    "n": 5,
+    "p50": 292.3,
+    "p95": 347.1
+  },
+  "inferenceMs": {
+    "n": 250,
+    "p50": 7.9,
+    "p95": 12.4
+  }
+}

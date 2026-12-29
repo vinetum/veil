@@ -1,49 +1,64 @@
-# Follow one prompt through Veil
+# Follow one prompt through Veil V2
 
-Start with `npm run dev`. The payment reminder in [Playground.tsx](../web/Playground.tsx) contains two copies of John Smith, one email address, one amount and an invoice number.
+Start with `npm run dev` and open the [playground](http://127.0.0.1:5173/). Use fictional examples. Wait for **Local model ready**. If you see **Reduced detection**, the model did not load and some examples will behave differently.
 
-1. **Find positions.** `scan` calls `protect`, which calls [detect](../core/detect.ts). Compromise recognizes names. Regular expressions recognize the email and amount. The first name occupies offsets [38, 48). Like Java’s `substring(38, 48)`, JavaScript’s `slice(38, 48)` stops before position 48. An emoji can occupy two UTF-16 units.
-2. **Decide first.** [applyPolicy](../core/protect.ts) checks all candidates. Balanced masks these four. Strict blocks the amount. If a manual selection covers a credential, checking only the selection could hide the reason to block. That is why the policy runs before `resolveOverlaps` merges each connected group into its full range.
-3. **Build a new string.** `protect` walks from left to right, appending untouched text and a token for each span. A Map works like Java’s HashMap. The second occurrence of the same name reuses its token, giving four matches and three replacements. A second Map goes from token back to value and stays with this run.
-4. **Cross the boundary.** [buildRequest](../core/provider.ts) receives only the approved string. The simulator sees the payment instructions, placeholder types, repeated person token and INV-2048. It cannot read the original email, name, amount or reverse map. The separate [gateway](../gateway/server.ts) enforces the same decision before calling a provider.
-5. **Check the reply.** [ResponsePanel](../web/ResponsePanel.tsx) calls `validateReply`. It checks tokens against this run and scans the surrounding text. Missing tokens are reported. Select a token and click **Reveal selected** to call `restore`. A single replacement pass prevents inserted values from being interpreted again.
+## How can a program recognize a name?
 
-## Two mistakes to remember
+Choose **International**. In “Call 李小明 at +86 10 5555 0123.”, the phone number has a recognizable shape. The name needs a different clue. **What changed?** shows which checks contributed to each highlight.
 
-- A **false positive** occurs when “The product is called Alice” gets a person mask. The name heuristic cannot reliably distinguish products from people.
-- A **false negative** occurs when “thirty dollars” reaches the provider under Strict. The currency rule looks for numbers. Select the phrase manually or remove it. Manual masking does not turn an undetected amount into a Strict block.
+1. A **tokenizer** splits text into small pieces and assigns each piece a number. It also keeps track of the original character positions. These input pieces are different from the privacy placeholders that Veil will create later.
+2. A **pretrained model** has already learned numerical patterns from labeled examples. A transformer lets each piece use information from its neighbors. In this example, the instruction to call someone and the nearby phone number give the name useful context. No training happens on your prompt.
+3. The model labels pieces as beginning a category, continuing it or being outside a match. For example, two pieces tagged “begin person” and “inside person” become one person span. A span is just a category and two positions in the string. The model processes long text in overlapping windows.
+4. The model’s stored numbers, called weights, take space. **Q4** compresses many of them to four bits each. That reduces the download and can lose precision. A **Web Worker** runs the math separately so the editor can keep accepting keystrokes.
+
+Try the same example with a different fictional name. A model can guess incorrectly. A high score on a test set gives no guarantee about one name. Veil shows the reason for a match and gives you the final review.
+
+## Trace the payment reminder
+
+1. **Wait for a pause.** [The editor](../web/Playground.tsx) sends a typing draft to the [worker](../web/detector.worker.ts) after 180 ms. If you edit again, the old result loses permission to update the preview. This is called debouncing plus stale-result protection.
+2. **Find spans.** [Detection](../core/detect.ts) combines model results, contextual rules and Compromise. The first “John Smith” occupies offsets [38, 48). JavaScript’s `slice(38, 48)` stops before position 48. Some characters, including many emoji, occupy two UTF-16 units.
+3. **Check every rule.** [Policy](../core/protect.ts) evaluates all candidates before merging overlapping ranges. Balanced masks the four findings. Strict or Financial blocks the amount. Even a large manual selection around a credential cannot hide the block.
+4. **Build a new string.** Walk left to right, copying ordinary words and inserting placeholders for sensitive spans. A Map stores key/value pairs. The same person appears twice and gets the same placeholder, so four matches produce three unique replacements. A reverse map in memory lets Veil look up originals.
+5. **Inspect the boundary.** Open **Request JSON**. The [provider](../core/provider.ts) sees the masked prompt, the fact that a name repeats and the invoice reference. The reverse map remains private. The separate [Fastify gateway](../gateway/server.ts) also checks its input before dispatch.
+6. **Check the reply.** Click **Simulate reply**, check only the person and press **Reveal selected**. The [reply panel](../web/ResponsePanel.tsx) validates exact placeholders and rescans the surrounding text. The amount remains hidden. Switch policy and notice that the old reply disappears.
+
+## Correcting mistakes
+
+- A product called “Alice” can be mistaken for a person. That is a **false positive**. Use **What changed? → Keep visible** for a single optional match. Read the preview again. **Mask again** reverses the exception.
+- A confidential project name can be missed. That is a **false negative**. In **Internal code name**, select “Project Lantern” and click **Mask selection**. A manual mask covers only the selected occurrence.
+- **Categories** switches eligible masks across prompts. Picking another preset resets those switches. **Reset** clears the editor, reply, settings and counts. It cannot erase anything already copied.
 
 ## A 45-second demo
 
-| Time | Action and talking point |
+| Time | Action |
 | --- | --- |
-| 0–10 s | Point out four highlights and three tokens. Both names share an identifier. |
-| 10–18 s | Open **Request JSON**. The invoice reference is still visible. |
-| 18–30 s | Click **Simulate reply**, check only the person and reveal it. The amount stays masked. |
-| 30–37 s | Choose **Strict**. The reply disappears and the amount blocks the request. |
-| 37–45 s | Choose **Internal code name**, select “Project Lantern” and click **Mask selection**. |
+| 0–10 s | Choose International and show the local model’s name match in What changed? |
+| 10–20 s | Open Payment reminder and Request JSON. Explain the repeated token and visible invoice. |
+| 20–30 s | Simulate a reply and reveal just the person. |
+| 30–37 s | Switch to Financial. Point out the block and disabled copy action. |
+| 37–45 s | Open Evaluation. Compare Pre-fix with V2 release. Explain why this is a regression test. |
 
-## Five interview questions
+## Five questions to check your understanding
 
-1. **Why store offsets?** They preserve punctuation and let us replace exactly the matched occurrences, including repeated text.
-2. **Does a random suffix prove authenticity?** No. It reduces accidental reuse across requests. Membership in the current map controls which values can be revealed.
-3. **How do you know blocking stops the provider?** [Gateway tests](../tests/gateway.test.ts) send HTTP requests and assert that a provider spy received zero calls for blocked or invalid inputs.
-4. **Why can a valid reply still be dangerous?** A model can put a real token beside a misleading claim. The validator checks syntax and membership, not intent.
-5. **How do you measure a boundary mistake?** Only an exact type and range earns a true positive. A partial match adds a false positive for the prediction and a false negative for the missed label.
+1. **Why use offsets?** They preserve punctuation and distinguish repeated occurrences.
+2. **Why combine a model with rules?** Context helps with names. An explicit checksum is a better way to check a card number’s arithmetic.
+3. **Does a random suffix authenticate a reply?** No. The current map determines which tokens are recognized. A valid token can still be used in a misleading sentence.
+4. **How do we know a block stops dispatch?** [Gateway tests](../tests/gateway.test.ts) submit HTTP requests and verify that the provider received zero calls.
+5. **Why can a fully hidden name still count as a miss?** The benchmark requires exact boundaries and category. Including an extra word produces one false positive and one false negative.
 
 ## Ten-minute exercise
 
-Add a pattern for a US dollar amount written as `45 dollars`.
+Extend the currency rules to recognize `NZD 45`. Keep all regression labels unchanged.
 
-1. **Minutes 0–3.** Add this case to [core.test.ts](../tests/core.test.ts) and run `npm test`. Confirm it fails because the phrase passes through.
+1. **Minutes 0–3.** Add a test to [core.test.ts](../tests/core.test.ts) and run `npm test`. Observe the initial failure.
 
    ```ts
-   it("recognizes a numeric dollar phrase", () => {
-     const run = protect("Refund 45 dollars.", "balanced")
-     expect([...run.values.values()]).toEqual(["45 dollars"])
-     expect(protect("Refund 45 dollars.", "strict").decision).toBe("block")
+   it("protects an NZD amount", () => {
+     const run = protect("Refund NZD 45.", "balanced")
+     expect([...run.values.values()]).toEqual(["NZD 45"])
+     expect(protect("Refund NZD 45.", "strict").decision).toBe("block")
    })
    ```
 
-2. **Minutes 3–7.** In [detect.ts](../core/detect.ts), extend the trailing USD alternative of the AMOUNT pattern. Replace `\s+USD\b` with `\s+(?:USD|dollars?)\b`. The existing policy table already knows what to do with AMOUNT.
-3. **Minutes 7–10.** Rerun `npm test` and `npm run evaluate`. Try “45 points” as a negative control. Explain why the written amount “thirty dollars” still needs a different approach.
+2. **Minutes 3–7.** Add NZD alongside the other currency codes in [rules.ts](../core/rules.ts). Consider both “NZD 45” and “45 NZD”.
+3. **Minutes 7–10.** Rerun the tests and add “45 points” as a negative control. Discuss why “45” alone is ambiguous.

@@ -16,7 +16,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run preview -- --port 4174 --strictPort",
+    // Keep the isolated test port available alongside a local review preview.
+    command: "npm run preview -- --port 4174 --strictPort --bypass-lock",
     url: baseURL,
     reuseExistingServer: false,
   },

@@ -992,3 +992,210 @@ th {
     margin-top: 13px;
   }
 }
+
+/* V2 protection controls keep policy decisions next to the text being reviewed. */
+select {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  border: 1px solid #cbd5e2;
+  background: white;
+  border-radius: 7px;
+  padding: 6px 10px;
+}
+select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.settings,
+.settings label,
+.model,
+.categoryGrid label,
+.finding span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings {
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  gap: 6px 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.settings button {
+  padding: 7px;
+}
+.settings button[aria-expanded="true"] {
+  background: var(--blue-soft);
+}
+.model {
+  margin-left: auto;
+  font-size: 13px;
+  color: #254c72;
+}
+.model.failed {
+  color: #92540b;
+}
+.notice,
+.presetNote {
+  font-size: 14px;
+  padding: 9px 12px;
+  margin: -3px 0 13px;
+  background: var(--blue-soft);
+  border-radius: 8px;
+  color: var(--ink);
+}
+.notice {
+  color: #753d04;
+  background: #fff1d8;
+}
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 9px;
+}
+.categoryGrid label {
+  cursor: pointer;
+  min-height: 32px;
+}
+.categoryGrid input,
+.choices input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.categoryGrid small {
+  color: #9d3026;
+}
+.finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.finding > div:nth-child(2) {
+  color: var(--muted);
+}
+.finding i {
+  background: var(--dot);
+  border-radius: 2px;
+}
+.sample {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ADDRESS,
+.LOCATION,
+.DOB,
+.ORG,
+.IP,
+.STUDENT,
+.EMPLOYEE,
+.IDENTIFIER,
+.MEDICAL {
+  --tint: #dcecff;
+  --accent: #183a63;
+  --dot: #659ad9;
+}
+.ORG,
+.DOB,
+.EMPLOYEE,
+.MEDICAL {
+  --tint: #e4e8f6;
+  --accent: #263056;
+  --dot: #8899ca;
+}
+.BANK,
+.PASSPORT,
+.CARD {
+  --tint: #ffe0db;
+  --accent: #a53228;
+  --dot: #d46454;
+}
+.legend span,
+.legend i {
+  flex-shrink: 0;
+}
+.legend {
+  gap: 7px 16px;
+}
+.pane {
+  display: flex;
+  flex-direction: column;
+}
+.pane .legend,
+.pane .counts {
+  margin-top: auto;
+}
+@media (max-width: 760px) {
+  .settings {
+    gap: 6px 10px;
+  }
+  .model {
+    margin: 0;
+    flex-basis: 100%;
+  }
+  .finding {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .finding > div:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .finding button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .categoryGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .categoryGrid label {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .legend {
+    padding-top: 4px;
+  }
+}
+.scroll:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.scroll td {
+  font-variant-numeric: tabular-nums;
+}
+.scroll tbody th {
+  background: transparent;
+  font-weight: 550;
+}
+.scroll th {
+  text-align: left;
+}
+@media (max-width: 540px) {
+  .scroll table {
+    font-size: 13px;
+  }
+  .scroll th,
+  .scroll td {
+    padding: 10px 3px;
+  }
+  .scroll tbody th {
+    hyphens: auto;
+    max-width: 80px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 360px) {
+  .scroll table {
+    font-size: 12px;
+  }
+  .scroll th,
+  .scroll td {
+    padding-inline: 2px;
+  }
+}

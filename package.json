@@ -1,6 +1,6 @@
 {
   "name": "veil",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -19,9 +19,12 @@
     "gateway": "node gateway/start.ts",
     "gateway:ollama": "node gateway/start.ts --ollama",
     "demo:gateway": "node gateway/demo.ts",
-    "verify": "npm run lint && npm run typecheck && npm test && npm run evaluate && npm run build && npm run test:e2e"
+    "verify": "npm run lint && npm run typecheck && npm test && npm run evaluate && npm run build && npm run test:e2e",
+    "bench:browser": "npm run build && node eval/browser-bench.ts",
+    "tune": "node eval/sensitivity.ts"
   },
   "dependencies": {
+    "@newmean-ai/pii": "1.7.3",
     "compromise": "^14.22.1",
     "fastify": "^5.12.10",
     "lucide-react": "^1.96.0",
@@ -29,6 +32,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",

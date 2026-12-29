@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ArrowRight,
   Check,
@@ -8,6 +8,7 @@ import {
   FileJson,
   FolderLock,
   Headset,
+  Languages,
   Highlighter,
   KeyRound,
   LockKeyhole,
@@ -29,12 +30,15 @@ import {
 } from "../core/detect";
 import {
   labels,
-  policies,
+  defaults,
+  type Preferences,
   protect,
   type Policy,
   type Run,
 } from "../core/protect";
 import { buildRequest } from "../core/provider";
+import { Controls, Changes } from "./Controls";
+import { useDetection, currentStatus } from "./inference";
 import { ResponsePanel } from "./ResponsePanel";
 
 const examples = [
@@ -54,6 +58,11 @@ const examples = [
     text: "Review the launch plan for Project Lantern.",
   },
   {
+    label: "International",
+    icon: Languages,
+    text: "Call 李小明 at +86 10 5555 0123.",
+  },
+  {
     label: "Credential",
     icon: KeyRound,
     text: "Check the configuration with api_key=DEMO_VALUE_ONLY",
@@ -64,12 +73,21 @@ const examples = [
     text: "How does a binary search work?",
   },
 ];
-function scan(text: string, policy: Policy, manual: Range[], example: number) {
+function scan(
+  text: string,
+  policy: Policy,
+  manual: Range[],
+  example: number,
+  learned: Span[],
+  preferences: Preferences,
+) {
   const base = { text, policy, manual, example };
   try {
     return {
       ...base,
-      run: text ? protect(text, policy, manual) : undefined,
+      run: text
+        ? protect(text, policy, manual, learned, preferences)
+        : undefined,
       error: "",
     };
   } catch (e) {
@@ -118,33 +136,6 @@ function Preview({ text }: { text: string }) {
     </div>
   );
 }
-function Changes({ run, policy }: { run: Run; policy: Policy }) {
-  return (
-    <div className="expanded">
-      <b>{run.reason}</b>
-      {Object.entries(run.counts).map(([key, count]) => {
-        const type = key as Category;
-        return (
-          <div className="change" key={key}>
-            <span>
-              <i className={type} />
-              {labels[type]} × {count}
-            </span>
-            <span>
-              {type === "PERSON"
-                ? "English name heuristic"
-                : type === "MANUAL"
-                  ? "Text selection"
-                  : "Pattern match"}
-            </span>
-            <strong>{policies[policy][type]}</strong>
-          </div>
-        );
-      })}
-      <p>Undetected text stays visible. Select any missed phrase to mask it.</p>
-    </div>
-  );
-}
 const emptyStats = () => ({
   allow: 0,
   mask: 0,
@@ -153,10 +144,23 @@ const emptyStats = () => ({
 });
 const emptyRange = { start: 0, end: 0 };
 export function Playground() {
-  const [draft, setDraft] = useState(() =>
-    scan(examples[0].text, "balanced", [], 0),
+  const [draft, setDraft] = useState({ text: examples[0].text, example: 0 });
+  const [manual, setManual] = useState<Range[]>([]);
+  const [policy, setPolicy] = useState<Policy>("balanced");
+  const [preferences, setPreferences] = useState(defaults);
+  const [options, setOptions] = useState(false);
+  const { text, example } = draft;
+  const { model, pending, spans } = useDetection(
+    draft,
+    example === -1 ? 180 : 0,
   );
-  const { text, policy, manual, example, run, error } = draft;
+  const { run, error } = useMemo(
+    () =>
+      pending
+        ? { run: undefined, error: "" }
+        : scan(text, policy, manual, example, spans, preferences),
+    [text, policy, manual, example, spans, preferences, pending],
+  );
   const editor = useRef<HTMLTextAreaElement>(null);
   const mirror = useRef<HTMLDivElement>(null);
   const [selection, select] = useState(emptyRange);
@@ -165,6 +169,10 @@ export function Playground() {
   const version = useRef(0);
   const [stats, setStats] = useState(emptyStats);
   const counted = useRef(false);
+  useEffect(() => {
+    setCopy("");
+    counted.current = false;
+  }, [model.state]);
   const [statsOpen, toggleStats] = useState(false);
   function record(result = run) {
     if (!result || counted.current) return;
@@ -178,24 +186,44 @@ export function Playground() {
       return { ...old, types, [result.decision]: old[result.decision] + 1 };
     });
   }
+  useEffect(() => {
+    if (example >= 0 && run?.decision === "block") record(run);
+  }, [example, run]);
+  function invalidate() {
+    version.current++;
+    counted.current = false;
+    select(emptyRange);
+    setCopy("");
+  }
+  function update(preferences: Preferences) {
+    invalidate();
+    setPreferences(preferences);
+    if (detail !== "changes") show("");
+  }
   function change(
     next: string,
     index = -1,
     marks: Range[] = [],
     mode = policy,
   ) {
-    const nextDraft = scan(next, mode, marks, index);
-    version.current++;
-    counted.current = false;
-    setDraft(nextDraft);
-    select(emptyRange);
-    setCopy("");
+    invalidate();
+    if (next !== text || index !== example)
+      setDraft({ text: next, example: index });
+    setManual(marks);
+    setPolicy(mode);
+    setPreferences({
+      ...preferences,
+      ignored: [],
+      disabled: preferences.disabled.filter(
+        (c) => mode !== "strict" || !["AMOUNT", "PHONE"].includes(c),
+      ),
+    });
     show("");
-    if (index >= 0 && nextDraft.run?.decision === "block")
-      record(nextDraft.run);
   }
   function reset() {
     change("", -1, [], "balanced");
+    setPreferences(defaults);
+    setOptions(false);
     setStats(emptyStats());
     toggleStats(false);
     editor.current?.focus();
@@ -210,9 +238,11 @@ export function Playground() {
     record();
     try {
       await navigator.clipboard.writeText(run.approved);
-      if (id === version.current) setCopy("Copied");
+      if (id === version.current && model.state === currentStatus().state)
+        setCopy("Copied");
     } catch {
-      if (id === version.current) setCopy("failed");
+      if (id === version.current && model.state === currentStatus().state)
+        setCopy("failed");
     }
   }
   function readSelection() {
@@ -227,7 +257,8 @@ export function Playground() {
         <div>
           <h1>Prompt playground</h1>
           <p>
-            Find and mask sensitive details before sharing a prompt with AI.
+            <strong>Veil is experimental.</strong> Automatic detection can miss
+            sensitive details.
           </p>
         </div>
         <div className="policy">
@@ -265,6 +296,20 @@ export function Playground() {
           Reset
         </button>
       </div>
+      <Controls
+        preferences={preferences}
+        policy={policy}
+        update={update}
+        model={model}
+        open={options}
+        onToggle={() => setOptions(!options)}
+      />
+      {run?.findings.some((f) => f.action === "visible") && (
+        <p className="notice" role="alert">
+          Some findings are visible in the preview. Review exclusions before
+          sharing.
+        </p>
+      )}
       <div className="workspace">
         <div className="panes">
           <section className="pane">
@@ -305,11 +350,13 @@ export function Playground() {
                       {labels[type as Category]}
                     </span>
                   ))
-                : example === 2
-                  ? "Select “Project Lantern” to mask it manually."
-                  : text
-                    ? "No highlighted spans"
-                    : "Choose an example or start typing."}
+                : pending
+                  ? "Checking for sensitive text…"
+                  : example === 2
+                    ? "Select “Project Lantern” to mask it manually."
+                    : text
+                      ? "No highlighted spans"
+                      : "Choose an example or start typing."}
             </div>
             <div className="bar">
               <button
@@ -355,7 +402,9 @@ export function Playground() {
               )}
             </div>
             <div className="output" aria-live="polite">
-              {approved ? (
+              {pending ? (
+                <p role="status">Checking locally…</p>
+              ) : approved ? (
                 <Preview text={approved} />
               ) : (
                 <div className={text ? "danger" : ""}>
@@ -403,7 +452,7 @@ export function Playground() {
             </div>
           </section>
         </div>
-        {copyState === "failed" && (
+        {copyState === "failed" && approved && (
           <div className="expanded" role="alert">
             Clipboard unavailable. Select the protected text below and copy
             manually.
@@ -435,12 +484,19 @@ export function Playground() {
         </button>
         <span>
           <Info />
-          Undetected text stays visible. Review before sharing.
+          Review the protected text before sharing it.
         </span>
       </div>
-      {detail === "changes" && run && <Changes run={run} policy={policy} />}
+      {detail === "changes" && run && (
+        <Changes
+          run={run}
+          text={text}
+          preferences={preferences}
+          update={update}
+        />
+      )}
       <ResponsePanel
-        key={version.current}
+        key={version.current + model.state}
         run={run}
         onReview={() => record()}
       />

@@ -1,0 +1,80 @@
+Dear {PERSON:Álvaro Martín}, please sign below.
+Send a message to {PERSON:nora shafiq}.
+the author is {PERSON:yusuf al masri}.
+my name is {PERSON:lane fisher}
+{PERSON:Katarzyna Wilk} signed up for class.
+Merci, {PERSON:Léa Roche}.
+Me llamo {PERSON:irene sanchez}.
+👤 {PERSON:Sunita Chaudhary} (moderator)
+A letter arrived for {PERSON:Osman Kaya} today.
+{PERSON:ritika shah} wrote the draft.
+my coauthor {PERSON:sofia lombardi} will present
+曾经在这里工作的是{PERSON:张晓东}。
+{PERSON:София Кузнецова} прислала отчёт.
+मैं {PERSON:किरण सिंह} हूँ।
+The organizer was {PERSON:Etienne du Pont}.
+My caseworker is {PERSON:May Lin}.
+I interviewed {PERSON:Ruby Bell} for the Python role.
+Address line one — {ADDRESS:48 Far Harbor Road, Unit 19}
+Send via courier to {ADDRESS:10 Birch Hollow, Albany, NY 00000}.
+{ADDRESS:19 rue des Roses, 00000 Lyon}
+my office is {ADDRESS:7 Winter Walk}
+We formerly lived at {ADDRESS:Marktstraße 18, 00000 Köln}.
+{ADDRESS:Postfach 800, Karlsruhe}
+Please redirect mail to {ADDRESS:Unit 7, 180 Bluewater Lane}.
+Ship to {ADDRESS:27 Carrer del Mar}.
+Drop at {ADDRESS:15/F, 70 River Street}.
+The owner is {ORG:Little Otter Works}.
+My employer is {ORG:stone coast llc}.
+I worked at {ORG:Red Window SA}.
+From the team at {ORG:Beacon Field Clinic}.
+Neue Firma: {ORG:Himmel GmbH}.
+We hired {ORG:Orbit & Finch}.
+{ORG:Pineberry Solutions} reported earnings.
+Organization — {ORG:Common Cloud}.
+identifiant national {IDENTIFIER:ZX-89001}
+My voter ID is {IDENTIFIER:VD-40228}.
+NIF {IDENTIFIER:DEMO002222}
+ID card: {IDENTIFIER:Q994108}
+Membership ID = {IDENTIFIER:ABC-55501}
+Licence {IDENTIFIER:XR0000044}
+SSN {SSN:000.62.9330}
+Contact me on {PHONE:06 01 02 03 04}.
+Use {PHONE:+33 6 00 00 00 00}.
+mobile {PHONE:020 7946 0021}
+Personal line {PHONE:030 55500077}.
+Emergency number {PHONE:030-555-0143}.
+My birthday was {DOB:23 Nov 1992}.
+née le {DOB:20 mai 1999}
+Born in {DOB:1981}.
+Birthday {DOB:12/08/1990}.
+Inbox is {EMAIL:qa+e2e@example.net}.
+E-mail {EMAIL:prøve@example.org}
+Password field contains {CREDENTIAL:DEMO_123_ONLY}.
+{CREDENTIAL:password=EXAMPLE_42}
+Personal key {CREDENTIAL:sk-proj-SYNTHETIC_EXAMPLE_ONLY}.
+Export a Rust enum to Python.
+Can Swift and Julia share a library?
+Which language runs faster, Java or Go?
+The login token is required.
+Write a short note on arrays.
+Parse this timestamp 2031-06-05.
+This object is named Carol.
+The product was called Ocean Pearl.
+Our function is called Bob.
+Does this script run under Linux?
+There are 365 days in a normal year.
+Bug ID: BUG-459101.
+Release 11.4.12 is out.
+The order number is 49202072.
+Please compare version 9.3.2.1 with 9.3.2.2.
+Call customer support today.
+Pay the bill online by Friday.
+Add a title to the email.
+The meeting is on 04/02/2029.
+The company name field is optional.
+Find the missing IP address in the sample.
+The link opens in a browser.
+HTTP status 403 means forbidden.
+Our web framework is called Spruce.
+Try the example from chapter 5.

@@ -1,80 +1,2828 @@
 {
-  "size": 50,
-  "clean": 14,
-  "cleanFlagged": 2,
-  "cleanFalsePositives": 2,
-  "overall": {
-    "tp": 45,
-    "fp": 5,
-    "fn": 5,
-    "precision": 0.9,
-    "recall": 0.9,
-    "f1": 0.9
-  },
-  "byType": [
-    {
-      "type": "CREDENTIAL",
-      "tp": 5,
-      "fp": 1,
-      "fn": 1,
-      "precision": 0.8333,
-      "recall": 0.8333,
-      "f1": 0.8333
+  "legacy": {
+    "v1": {
+      "size": 50,
+      "clean": 14,
+      "cleanFlagged": 2,
+      "cleanFalsePositives": 2,
+      "overall": {
+        "tp": 45,
+        "fp": 5,
+        "fn": 5,
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 5,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1": 0.8333
+        },
+        {
+          "type": "CARD",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "BANK",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "SSN",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "STUDENT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "IP",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMAIL",
+          "tp": 10,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9091,
+          "recall": 0.9091,
+          "f1": 0.9091
+        },
+        {
+          "type": "PHONE",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 7,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.875,
+          "f1": 0.9333
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "LOCATION",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ORG",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PERSON",
+          "tp": 11,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.7857,
+          "recall": 0.8462,
+          "f1": 0.8148
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 50,
+        "missed": 0,
+        "extra": 0
+      },
+      "strict": {
+        "correct": 49,
+        "missed": 1,
+        "extra": 0
+      }
     },
-    {
-      "type": "SSN",
-      "tp": 5,
-      "fp": 0,
-      "fn": 0,
-      "precision": 1,
-      "recall": 1,
-      "f1": 1
+    "beforeRules": {
+      "size": 50,
+      "clean": 14,
+      "cleanFlagged": 4,
+      "cleanFalsePositives": 4,
+      "overall": {
+        "tp": 47,
+        "fp": 6,
+        "fn": 3,
+        "precision": 0.8868,
+        "recall": 0.94,
+        "f1": 0.9126
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 5,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.7143,
+          "recall": 0.8333,
+          "f1": 0.7692
+        },
+        {
+          "type": "CARD",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "BANK",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "SSN",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "STUDENT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "IP",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMAIL",
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PHONE",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "LOCATION",
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ORG",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PERSON",
+          "tp": 11,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.7857,
+          "recall": 0.8462,
+          "f1": 0.8148
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 49,
+        "missed": 0,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 49,
+        "missed": 0,
+        "extra": 1
+      }
     },
-    {
-      "type": "EMAIL",
-      "tp": 10,
-      "fp": 1,
-      "fn": 1,
-      "precision": 0.9091,
-      "recall": 0.9091,
-      "f1": 0.9091
+    "before": {
+      "size": 50,
+      "clean": 14,
+      "cleanFlagged": 7,
+      "cleanFalsePositives": 7,
+      "overall": {
+        "tp": 45,
+        "fp": 13,
+        "fn": 5,
+        "precision": 0.7759,
+        "recall": 0.9,
+        "f1": 0.8333
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 5,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.625,
+          "recall": 0.8333,
+          "f1": 0.7143
+        },
+        {
+          "type": "CARD",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "BANK",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "SSN",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "STUDENT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "IP",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMAIL",
+          "tp": 9,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.8182,
+          "recall": 0.8182,
+          "f1": 0.8182
+        },
+        {
+          "type": "PHONE",
+          "tp": 7,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.875,
+          "recall": 1,
+          "f1": 0.9333
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "LOCATION",
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ORG",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PERSON",
+          "tp": 11,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.6875,
+          "recall": 0.8462,
+          "f1": 0.7586
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 48,
+        "missed": 0,
+        "extra": 2
+      },
+      "strict": {
+        "correct": 47,
+        "missed": 0,
+        "extra": 3
+      }
     },
-    {
-      "type": "PHONE",
-      "tp": 7,
-      "fp": 0,
-      "fn": 0,
-      "precision": 1,
-      "recall": 1,
-      "f1": 1
+    "rules": {
+      "size": 50,
+      "clean": 14,
+      "cleanFlagged": 0,
+      "cleanFalsePositives": 0,
+      "overall": {
+        "tp": 50,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "CARD",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "BANK",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "SSN",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "STUDENT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "IP",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMAIL",
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PHONE",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "LOCATION",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ORG",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PERSON",
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 50,
+        "missed": 0,
+        "extra": 0
+      },
+      "strict": {
+        "correct": 50,
+        "missed": 0,
+        "extra": 0
+      }
     },
-    {
-      "type": "AMOUNT",
-      "tp": 7,
-      "fp": 0,
-      "fn": 1,
-      "precision": 1,
-      "recall": 0.875,
-      "f1": 0.9333
-    },
-    {
-      "type": "PERSON",
-      "tp": 11,
-      "fp": 3,
-      "fn": 2,
-      "precision": 0.7857,
-      "recall": 0.8462,
-      "f1": 0.8148
+    "v2": {
+      "size": 50,
+      "clean": 14,
+      "cleanFlagged": 1,
+      "cleanFalsePositives": 1,
+      "overall": {
+        "tp": 50,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9804,
+        "recall": 1,
+        "f1": 0.9901
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "CARD",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "BANK",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "SSN",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "STUDENT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "IP",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMAIL",
+          "tp": 11,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9167,
+          "recall": 1,
+          "f1": 0.9565
+        },
+        {
+          "type": "PHONE",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "LOCATION",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ORG",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PERSON",
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 50,
+        "missed": 0,
+        "extra": 0
+      },
+      "strict": {
+        "correct": 50,
+        "missed": 0,
+        "extra": 0
+      }
     }
-  ],
-  "balanced": {
-    "correct": 50,
-    "missed": 0,
-    "extra": 0
   },
-  "strict": {
-    "correct": 49,
-    "missed": 1,
-    "extra": 0
+  "holdout": {
+    "v1": {
+      "size": 308,
+      "clean": 40,
+      "cleanFlagged": 3,
+      "cleanFalsePositives": 3,
+      "overall": {
+        "tp": 89,
+        "fp": 22,
+        "fn": 224,
+        "precision": 0.8018,
+        "recall": 0.2843,
+        "f1": 0.4198
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 8,
+          "fp": 0,
+          "fn": 7,
+          "precision": 1,
+          "recall": 0.5333,
+          "f1": 0.6957
+        },
+        {
+          "type": "CARD",
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "BANK",
+          "tp": 0,
+          "fp": 0,
+          "fn": 14,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 11,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "SSN",
+          "tp": 11,
+          "fp": 5,
+          "fn": 1,
+          "precision": 0.6875,
+          "recall": 0.9167,
+          "f1": 0.7857
+        },
+        {
+          "type": "STUDENT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "IP",
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMAIL",
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9524,
+          "recall": 0.9524,
+          "f1": 0.9524
+        },
+        {
+          "type": "PHONE",
+          "tp": 10,
+          "fp": 4,
+          "fn": 12,
+          "precision": 0.7143,
+          "recall": 0.4545,
+          "f1": 0.5556
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 5,
+          "fp": 1,
+          "fn": 19,
+          "precision": 0.8333,
+          "recall": 0.2083,
+          "f1": 0.3333
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 0,
+          "fp": 0,
+          "fn": 22,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "LOCATION",
+          "tp": 0,
+          "fp": 0,
+          "fn": 17,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ORG",
+          "tp": 0,
+          "fp": 0,
+          "fn": 14,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PERSON",
+          "tp": 35,
+          "fp": 11,
+          "fn": 19,
+          "precision": 0.7609,
+          "recall": 0.6481,
+          "f1": 0.7
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 266,
+        "missed": 41,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 243,
+        "missed": 64,
+        "extra": 1
+      }
+    },
+    "beforeRules": {
+      "size": 308,
+      "clean": 40,
+      "cleanFlagged": 3,
+      "cleanFalsePositives": 3,
+      "overall": {
+        "tp": 250,
+        "fp": 32,
+        "fn": 63,
+        "precision": 0.8865,
+        "recall": 0.7987,
+        "f1": 0.8403
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 14,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9333,
+          "recall": 0.9333,
+          "f1": 0.9333
+        },
+        {
+          "type": "CARD",
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 12,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.8571,
+          "f1": 0.9231
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.8182,
+          "f1": 0.9
+        },
+        {
+          "type": "SSN",
+          "tp": 11,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9167,
+          "recall": 0.9167,
+          "f1": 0.9167
+        },
+        {
+          "type": "STUDENT",
+          "tp": 9,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 10,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.8333,
+          "f1": 0.9091
+        },
+        {
+          "type": "DOB",
+          "tp": 12,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "type": "IP",
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 12,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "type": "EMAIL",
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PHONE",
+          "tp": 21,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.9545,
+          "f1": 0.9767
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 20,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.9091,
+          "recall": 0.8333,
+          "f1": 0.8696
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 10,
+          "fp": 6,
+          "fn": 12,
+          "precision": 0.625,
+          "recall": 0.4545,
+          "f1": 0.5263
+        },
+        {
+          "type": "LOCATION",
+          "tp": 16,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.64,
+          "recall": 0.9412,
+          "f1": 0.7619
+        },
+        {
+          "type": "ORG",
+          "tp": 10,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.7692,
+          "recall": 0.7143,
+          "f1": 0.7407
+        },
+        {
+          "type": "PERSON",
+          "tp": 35,
+          "fp": 10,
+          "fn": 19,
+          "precision": 0.7778,
+          "recall": 0.6481,
+          "f1": 0.7071
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 302,
+        "missed": 5,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 299,
+        "missed": 7,
+        "extra": 2
+      }
+    },
+    "before": {
+      "size": 308,
+      "clean": 40,
+      "cleanFlagged": 4,
+      "cleanFalsePositives": 4,
+      "overall": {
+        "tp": 267,
+        "fp": 51,
+        "fn": 46,
+        "precision": 0.8396,
+        "recall": 0.853,
+        "f1": 0.8463
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 14,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9333,
+          "recall": 0.9333,
+          "f1": 0.9333
+        },
+        {
+          "type": "CARD",
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 9,
+          "fp": 3,
+          "fn": 5,
+          "precision": 0.75,
+          "recall": 0.6429,
+          "f1": 0.6923
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 9,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.8182,
+          "f1": 0.9
+        },
+        {
+          "type": "SSN",
+          "tp": 10,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.8333,
+          "recall": 0.8333,
+          "f1": 0.8333
+        },
+        {
+          "type": "STUDENT",
+          "tp": 9,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 8,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273
+        },
+        {
+          "type": "DOB",
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "IP",
+          "tp": 12,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 12,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "type": "EMAIL",
+          "tp": 19,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9048,
+          "recall": 0.9048,
+          "f1": 0.9048
+        },
+        {
+          "type": "PHONE",
+          "tp": 21,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9545,
+          "recall": 0.9545,
+          "f1": 0.9545
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 20,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.9091,
+          "recall": 0.8333,
+          "f1": 0.8696
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 18,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.8182,
+          "recall": 0.8182,
+          "f1": 0.8182
+        },
+        {
+          "type": "LOCATION",
+          "tp": 16,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.8421,
+          "recall": 0.9412,
+          "f1": 0.8889
+        },
+        {
+          "type": "ORG",
+          "tp": 11,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.7333,
+          "recall": 0.7857,
+          "f1": 0.7586
+        },
+        {
+          "type": "PERSON",
+          "tp": 49,
+          "fp": 14,
+          "fn": 5,
+          "precision": 0.7778,
+          "recall": 0.9074,
+          "f1": 0.8376
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 2,
+          "fp": 9,
+          "fn": 1,
+          "precision": 0.1818,
+          "recall": 0.6667,
+          "f1": 0.2857
+        }
+      ],
+      "balanced": {
+        "correct": 302,
+        "missed": 5,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 299,
+        "missed": 6,
+        "extra": 3
+      }
+    },
+    "rules": {
+      "size": 308,
+      "clean": 40,
+      "cleanFlagged": 0,
+      "cleanFalsePositives": 0,
+      "overall": {
+        "tp": 291,
+        "fp": 5,
+        "fn": 22,
+        "precision": 0.9831,
+        "recall": 0.9297,
+        "f1": 0.9557
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "CARD",
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "SSN",
+          "tp": 12,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9231,
+          "recall": 1,
+          "f1": 0.96
+        },
+        {
+          "type": "STUDENT",
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 11,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.9167,
+          "f1": 0.9565
+        },
+        {
+          "type": "DOB",
+          "tp": 14,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.875,
+          "f1": 0.9333
+        },
+        {
+          "type": "IP",
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.9375,
+          "f1": 0.9677
+        },
+        {
+          "type": "EMAIL",
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PHONE",
+          "tp": 21,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.9545,
+          "f1": 0.9767
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 19,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.9048,
+          "recall": 0.8636,
+          "f1": 0.8837
+        },
+        {
+          "type": "LOCATION",
+          "tp": 17,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9444,
+          "recall": 1,
+          "f1": 0.9714
+        },
+        {
+          "type": "ORG",
+          "tp": 13,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.9286,
+          "f1": 0.963
+        },
+        {
+          "type": "PERSON",
+          "tp": 41,
+          "fp": 1,
+          "fn": 13,
+          "precision": 0.9762,
+          "recall": 0.7593,
+          "f1": 0.8542
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      ],
+      "balanced": {
+        "correct": 307,
+        "missed": 0,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 305,
+        "missed": 1,
+        "extra": 2
+      }
+    },
+    "v2": {
+      "size": 308,
+      "clean": 40,
+      "cleanFlagged": 0,
+      "cleanFalsePositives": 0,
+      "overall": {
+        "tp": 310,
+        "fp": 2,
+        "fn": 3,
+        "precision": 0.9936,
+        "recall": 0.9904,
+        "f1": 0.992
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "CARD",
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 11,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "SSN",
+          "tp": 12,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9231,
+          "recall": 1,
+          "f1": 0.96
+        },
+        {
+          "type": "STUDENT",
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 11,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.9167,
+          "f1": 0.9565
+        },
+        {
+          "type": "DOB",
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "IP",
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 15,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.9375,
+          "f1": 0.9677
+        },
+        {
+          "type": "EMAIL",
+          "tp": 21,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PHONE",
+          "tp": 22,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 24,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 21,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9545,
+          "recall": 0.9545,
+          "f1": 0.9545
+        },
+        {
+          "type": "LOCATION",
+          "tp": 17,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ORG",
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PERSON",
+          "tp": 54,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        }
+      ],
+      "balanced": {
+        "correct": 307,
+        "missed": 0,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 305,
+        "missed": 0,
+        "extra": 3
+      }
+    }
+  },
+  "fresh": {
+    "v1": {
+      "size": 145,
+      "clean": 30,
+      "cleanFlagged": 3,
+      "cleanFalsePositives": 3,
+      "overall": {
+        "tp": 29,
+        "fp": 13,
+        "fn": 107,
+        "precision": 0.6905,
+        "recall": 0.2132,
+        "f1": 0.3258
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 3,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.4286,
+          "f1": 0.6
+        },
+        {
+          "type": "CARD",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "BANK",
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "SSN",
+          "tp": 3,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667
+        },
+        {
+          "type": "STUDENT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 0,
+          "fp": 0,
+          "fn": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "IP",
+          "tp": 0,
+          "fp": 0,
+          "fn": 7,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "EMAIL",
+          "tp": 5,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8333,
+          "recall": 0.7143,
+          "f1": 0.7692
+        },
+        {
+          "type": "PHONE",
+          "tp": 3,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.75,
+          "recall": 0.4286,
+          "f1": 0.5455
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 0,
+          "fp": 0,
+          "fn": 9,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 0,
+          "fp": 0,
+          "fn": 12,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "LOCATION",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "ORG",
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "PERSON",
+          "tp": 15,
+          "fp": 10,
+          "fn": 9,
+          "precision": 0.6,
+          "recall": 0.625,
+          "f1": 0.6122
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 123,
+        "missed": 22,
+        "extra": 0
+      },
+      "strict": {
+        "correct": 112,
+        "missed": 33,
+        "extra": 0
+      }
+    },
+    "beforeRules": {
+      "size": 145,
+      "clean": 30,
+      "cleanFlagged": 5,
+      "cleanFalsePositives": 5,
+      "overall": {
+        "tp": 71,
+        "fp": 29,
+        "fn": 65,
+        "precision": 0.71,
+        "recall": 0.5221,
+        "f1": 0.6017
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 4,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.5714,
+          "f1": 0.5333
+        },
+        {
+          "type": "CARD",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 2,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 2,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.3333,
+          "f1": 0.5
+        },
+        {
+          "type": "SSN",
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "type": "STUDENT",
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1,
+          "recall": 0.4,
+          "f1": 0.5714
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 3,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.4286,
+          "f1": 0.6
+        },
+        {
+          "type": "IP",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "type": "EMAIL",
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8571,
+          "f1": 0.9231
+        },
+        {
+          "type": "PHONE",
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8571,
+          "f1": 0.9231
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 5,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.8333,
+          "recall": 0.5556,
+          "f1": 0.6667
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 1,
+          "fp": 3,
+          "fn": 11,
+          "precision": 0.25,
+          "recall": 0.0833,
+          "f1": 0.125
+        },
+        {
+          "type": "LOCATION",
+          "tp": 5,
+          "fp": 8,
+          "fn": 0,
+          "precision": 0.3846,
+          "recall": 1,
+          "f1": 0.5556
+        },
+        {
+          "type": "ORG",
+          "tp": 2,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.4,
+          "recall": 0.3333,
+          "f1": 0.3636
+        },
+        {
+          "type": "PERSON",
+          "tp": 15,
+          "fp": 10,
+          "fn": 9,
+          "precision": 0.6,
+          "recall": 0.625,
+          "f1": 0.6122
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      ],
+      "balanced": {
+        "correct": 132,
+        "missed": 12,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 129,
+        "missed": 15,
+        "extra": 1
+      }
+    },
+    "before": {
+      "size": 145,
+      "clean": 30,
+      "cleanFlagged": 8,
+      "cleanFalsePositives": 8,
+      "overall": {
+        "tp": 89,
+        "fp": 50,
+        "fn": 47,
+        "precision": 0.6403,
+        "recall": 0.6544,
+        "f1": 0.6473
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 4,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.5714,
+          "f1": 0.5333
+        },
+        {
+          "type": "CARD",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 2,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 2,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.3333,
+          "f1": 0.5
+        },
+        {
+          "type": "SSN",
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "type": "STUDENT",
+          "tp": 2,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1,
+          "recall": 0.4,
+          "f1": 0.5714
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        {
+          "type": "DOB",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "IP",
+          "tp": 5,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.7143,
+          "recall": 0.7143,
+          "f1": 0.7143
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1,
+          "recall": 0.5,
+          "f1": 0.6667
+        },
+        {
+          "type": "EMAIL",
+          "tp": 5,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.5556,
+          "recall": 0.7143,
+          "f1": 0.625
+        },
+        {
+          "type": "PHONE",
+          "tp": 7,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.875,
+          "recall": 1,
+          "f1": 0.9333
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 5,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.8333,
+          "recall": 0.5556,
+          "f1": 0.6667
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 7,
+          "fp": 5,
+          "fn": 5,
+          "precision": 0.5833,
+          "recall": 0.5833,
+          "f1": 0.5833
+        },
+        {
+          "type": "LOCATION",
+          "tp": 4,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.5714,
+          "recall": 0.8,
+          "f1": 0.6667
+        },
+        {
+          "type": "ORG",
+          "tp": 4,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.8,
+          "recall": 0.6667,
+          "f1": 0.7273
+        },
+        {
+          "type": "PERSON",
+          "tp": 20,
+          "fp": 9,
+          "fn": 4,
+          "precision": 0.6897,
+          "recall": 0.8333,
+          "f1": 0.7547
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 4,
+          "fp": 20,
+          "fn": 0,
+          "precision": 0.1667,
+          "recall": 1,
+          "f1": 0.2857
+        }
+      ],
+      "balanced": {
+        "correct": 132,
+        "missed": 12,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 131,
+        "missed": 13,
+        "extra": 1
+      }
+    },
+    "rules": {
+      "size": 145,
+      "clean": 30,
+      "cleanFlagged": 1,
+      "cleanFalsePositives": 1,
+      "overall": {
+        "tp": 106,
+        "fp": 16,
+        "fn": 30,
+        "precision": 0.8689,
+        "recall": 0.7794,
+        "f1": 0.8217
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 5,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.625,
+          "recall": 0.7143,
+          "f1": 0.6667
+        },
+        {
+          "type": "CARD",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "SSN",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "STUDENT",
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "type": "DOB",
+          "tp": 4,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1,
+          "recall": 0.5714,
+          "f1": 0.7273
+        },
+        {
+          "type": "IP",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "type": "EMAIL",
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8571,
+          "f1": 0.9231
+        },
+        {
+          "type": "PHONE",
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.8571,
+          "f1": 0.9231
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 7,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1,
+          "recall": 0.5833,
+          "f1": 0.7368
+        },
+        {
+          "type": "LOCATION",
+          "tp": 5,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1,
+          "f1": 0.6667
+        },
+        {
+          "type": "ORG",
+          "tp": 3,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5
+        },
+        {
+          "type": "PERSON",
+          "tp": 16,
+          "fp": 5,
+          "fn": 8,
+          "precision": 0.7619,
+          "recall": 0.6667,
+          "f1": 0.7111
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        }
+      ],
+      "balanced": {
+        "correct": 144,
+        "missed": 0,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 143,
+        "missed": 1,
+        "extra": 1
+      }
+    },
+    "v2": {
+      "size": 145,
+      "clean": 30,
+      "cleanFlagged": 3,
+      "cleanFalsePositives": 3,
+      "overall": {
+        "tp": 115,
+        "fp": 22,
+        "fn": 21,
+        "precision": 0.8394,
+        "recall": 0.8456,
+        "f1": 0.8425
+      },
+      "byType": [
+        {
+          "type": "CREDENTIAL",
+          "tp": 5,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.625,
+          "recall": 0.7143,
+          "f1": 0.6667
+        },
+        {
+          "type": "CARD",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "BANK",
+          "tp": 8,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "PASSPORT",
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "SSN",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "STUDENT",
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "type": "EMPLOYEE",
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "type": "DOB",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "IP",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "MEDICAL",
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.75,
+          "f1": 0.8571
+        },
+        {
+          "type": "EMAIL",
+          "tp": 6,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.6667,
+          "recall": 0.8571,
+          "f1": 0.75
+        },
+        {
+          "type": "PHONE",
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "AMOUNT",
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recall": 1,
+          "f1": 1
+        },
+        {
+          "type": "ADDRESS",
+          "tp": 8,
+          "fp": 4,
+          "fn": 4,
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667
+        },
+        {
+          "type": "LOCATION",
+          "tp": 3,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1,
+          "recall": 0.6,
+          "f1": 0.75
+        },
+        {
+          "type": "ORG",
+          "tp": 4,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "f1": 0.6667
+        },
+        {
+          "type": "PERSON",
+          "tp": 20,
+          "fp": 7,
+          "fn": 4,
+          "precision": 0.7407,
+          "recall": 0.8333,
+          "f1": 0.7843
+        },
+        {
+          "type": "IDENTIFIER",
+          "tp": 4,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.5714,
+          "recall": 1,
+          "f1": 0.7273
+        }
+      ],
+      "balanced": {
+        "correct": 144,
+        "missed": 0,
+        "extra": 1
+      },
+      "strict": {
+        "correct": 144,
+        "missed": 0,
+        "extra": 1
+      }
+    }
   }
 }

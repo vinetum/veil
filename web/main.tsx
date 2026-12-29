@@ -8,7 +8,7 @@ import {
   Eye,
 } from "lucide-react";
 import { Playground } from "./Playground";
-import report from "../eval/report.json";
+import { Evaluation } from "./Evaluation";
 import { labels, policies } from "../core/protect";
 import { categories } from "../core/detect";
 import "./style.css";
@@ -88,25 +88,41 @@ function How() {
       <h1>How it works</h1>
       <p>
         Veil checks what you type here in this tab. It can’t see other apps or
-        intercept ChatGPT. The simulator never contacts a model.
+        intercept ChatGPT. The simulator generates a reply locally without
+        calling a chat service.
       </p>
       <section className="paper">
         <h2>
           <ScanText /> Find sensitive spans
         </h2>
         <p>
-          Compromise estimates English names. Patterns match common email
-          addresses, ten-digit US phones with optional +1, numeric $ or USD
-          amounts, nine-digit SSN shapes and labeled assignments such as
-          api_key=DEMO_VALUE_ONLY. Unusual formats and context can slip through.
+          Veil V2 loads a multilingual PII model and tokenizer from this site
+          (7.92 MB). A web worker checks the words around each piece of text on
+          this device. Compromise adds name, organization and place clues. Rules
+          check labels, formats and card checksums. If the model fails, only
+          rules and heuristics remain.
         </p>
         <h2>
           <ListChecks /> Review the policy
         </h2>
         <p>
-          Select missed text and choose Mask selection. Overlaps are covered in
-          full. Any blocking match stops the request. Repeated exact values of
-          the same type share a token in one run.
+          Open What changed? to inspect each finding. Keep visible excludes a
+          false positive from this prompt. Categories lets you turn off optional
+          masks. Select missed text and choose Mask selection. Overlaps are
+          covered in full. Any blocking match stops the request. Repeated exact
+          values of the same type share a token in one run.
+        </p>
+        <p>
+          General uses the table below. Financial also blocks amounts,
+          Healthcare blocks medical findings and birth dates, and Developer
+          blocks IPs and employee IDs. Strict adds phone and amount blocks to
+          any preset. Selecting a preset restores all categories.
+        </p>
+        <p>
+          Medical checks cover record IDs and a small list of labeled
+          conditions. Names, unfamiliar address formats, non-English labels and
+          other details can slip through. A checksum cannot confirm that a card
+          is real.
         </p>
         <table>
           <thead>
@@ -145,13 +161,22 @@ function How() {
           <ShieldCheck /> Keep examples fictional
         </h2>
         <p>
-          Review every outgoing prompt. Undetected text and surrounding context
+          Veil is experimental. Automatic detection is imperfect. Review
+          protected text before sharing. Undetected text and surrounding context
           remain visible. Clipboard history and browser extensions may retain
           data. Reset clears this interface without guaranteeing secure erasure,
           anonymity or compliance.
         </p>
         <p>
-          Developers can run the separate{" "}
+          The local detector uses{" "}
+          <a href={import.meta.env.BASE_URL + "NOTICE.txt"}>
+            Newmean PII Small
+          </a>{" "}
+          under the{" "}
+          <a href={import.meta.env.BASE_URL + "LICENSE.txt"}>
+            Apache 2.0 license
+          </a>
+          . Developers can run the separate{" "}
           <a href="https://github.com/vinetum/veil#local-gateway">
             loopback gateway
           </a>{" "}
@@ -162,77 +187,4 @@ function How() {
   );
 }
 
-function Evaluation() {
-  const pct = (x: number) => (100 * x).toFixed(1) + "%";
-  return (
-    <article>
-      <h1>Evaluation</h1>
-      <p>
-        {report.size} hand-labeled fictional prompts. This small synthetic
-        regression set measures exact category and span matches. It does not
-        establish real-world accuracy.
-      </p>
-      <section className="paper">
-        <h2>Detection results</h2>
-        <div className="scroll">
-          <table>
-            <thead>
-              <tr>
-                {[
-                  "Category",
-                  "TP",
-                  "FP",
-                  "FN",
-                  "Precision",
-                  "Recall",
-                  "F1",
-                ].map((h) => (
-                  <th key={h}>{h}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {[{ type: "Overall", ...report.overall }, ...report.byType].map(
-                (r) => (
-                  <tr key={r.type}>
-                    <td>{r.type}</td>
-                    <td>{r.tp}</td>
-                    <td>{r.fp}</td>
-                    <td>{r.fn}</td>
-                    <td>{pct(r.precision)}</td>
-                    <td>{pct(r.recall)}</td>
-                    <td>{pct(r.f1)}</td>
-                  </tr>
-                ),
-              )}
-            </tbody>
-          </table>
-        </div>
-        <p>
-          TP counts exact matches, FP counts extra detections and FN counts
-          misses. A boundary error counts as both an extra and a miss. Zero
-          denominators score zero.
-        </p>
-        <p>
-          {report.cleanFlagged} of {report.clean} clean prompts were flagged,
-          with {report.cleanFalsePositives} extra findings. A product named
-          Alice can look like a person.
-        </p>
-        <h2>Block decisions</h2>
-        {(["balanced", "strict"] as const).map((k) => (
-          <p key={k}>
-            <b>{k === "balanced" ? "Balanced" : "Strict"}</b> ·{" "}
-            {report[k].correct}/{report.size} correct · {report[k].missed}{" "}
-            missed · {report[k].extra} unnecessary
-          </p>
-        ))}
-        <p>
-          Written amounts like “thirty dollars” can pass through Strict. Always
-          review the text. Run <code>npm run evaluate</code> to regenerate this
-          report.
-        </p>
-      </section>
-    </article>
-  );
-}
 createRoot(document.getElementById("root")!).render(<App />);

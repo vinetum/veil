@@ -1,0 +1,3821 @@
+{
+  "legacy.beforeRules": {
+    "sources": {
+      "model": {
+        "extra": 0,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 4,
+        "miss": 1
+      },
+      "rule": {
+        "extra": 2,
+        "miss": 1
+      },
+      "mixed": {
+        "extra": 0,
+        "miss": 0
+      },
+      "none": {
+        "extra": 0,
+        "miss": 1
+      }
+    },
+    "misses": {
+      "covered": 2,
+      "partial": 0,
+      "absent": 1,
+      "exposed": 1
+    },
+    "errors": [
+      {
+        "line": 11,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 12,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 13,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 14,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 19,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 23,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 50,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "legacy.before": {
+    "sources": {
+      "model": {
+        "extra": 5,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 2,
+        "miss": 0
+      },
+      "rule": {
+        "extra": 2,
+        "miss": 1
+      },
+      "mixed": {
+        "extra": 4,
+        "miss": 3
+      },
+      "none": {
+        "extra": 0,
+        "miss": 1
+      }
+    },
+    "misses": {
+      "covered": 4,
+      "partial": 0,
+      "absent": 1,
+      "exposed": 1
+    },
+    "errors": [
+      {
+        "line": 4,
+        "extra": [
+          "DOB"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 7,
+        "extra": [
+          "PHONE"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 9,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 11,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 12,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 13,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 14,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 19,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 23,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 26,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [
+          "EMAIL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 29,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "EMAIL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 31,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 33,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 50,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "legacy.rules": {
+    "sources": {
+      "model": {
+        "extra": 0,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 0,
+        "miss": 0
+      },
+      "rule": {
+        "extra": 0,
+        "miss": 0
+      },
+      "mixed": {
+        "extra": 0,
+        "miss": 0
+      },
+      "none": {
+        "extra": 0,
+        "miss": 0
+      }
+    },
+    "misses": {
+      "covered": 0,
+      "partial": 0,
+      "absent": 0,
+      "exposed": 0
+    },
+    "errors": []
+  },
+  "legacy.v2": {
+    "sources": {
+      "model": {
+        "extra": 1,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 0,
+        "miss": 0
+      },
+      "rule": {
+        "extra": 0,
+        "miss": 0
+      },
+      "mixed": {
+        "extra": 0,
+        "miss": 0
+      },
+      "none": {
+        "extra": 0,
+        "miss": 0
+      }
+    },
+    "misses": {
+      "covered": 0,
+      "partial": 0,
+      "absent": 0,
+      "exposed": 0
+    },
+    "errors": [
+      {
+        "line": 9,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "holdout.beforeRules": {
+    "sources": {
+      "model": {
+        "extra": 0,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 20,
+        "miss": 8
+      },
+      "rule": {
+        "extra": 4,
+        "miss": 4
+      },
+      "mixed": {
+        "extra": 8,
+        "miss": 9
+      },
+      "none": {
+        "extra": 0,
+        "miss": 42
+      }
+    },
+    "misses": {
+      "covered": 7,
+      "partial": 14,
+      "absent": 42,
+      "exposed": 56
+    },
+    "errors": [
+      {
+        "line": 6,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 10,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 13,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 14,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 17,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 20,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 22,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 27,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 28,
+        "extra": [
+          "PERSON",
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 29,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 30,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 31,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 32,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 33,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 34,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 38,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 39,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 40,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 68,
+        "extra": [],
+        "miss": [
+          "PHONE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 77,
+        "extra": [
+          "ADDRESS",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 78,
+        "extra": [
+          "ADDRESS",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 79,
+        "extra": [],
+        "miss": [
+          "ADDRESS absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 80,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 81,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 83,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 86,
+        "extra": [],
+        "miss": [
+          "ADDRESS absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 88,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered",
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 89,
+        "extra": [],
+        "miss": [
+          "ADDRESS absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 91,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 98,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 99,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 100,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 110,
+        "extra": [],
+        "miss": [
+          "SSN absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 115,
+        "extra": [
+          "ORG"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 129,
+        "extra": [
+          "ORG"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 132,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 133,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 138,
+        "extra": [],
+        "miss": [
+          "PASSPORT absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 144,
+        "extra": [],
+        "miss": [
+          "PASSPORT absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 154,
+        "extra": [],
+        "miss": [
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 156,
+        "extra": [],
+        "miss": [
+          "STUDENT absent",
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 164,
+        "extra": [],
+        "miss": [
+          "EMPLOYEE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 165,
+        "extra": [
+          "SSN"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 185,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 196,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 206,
+        "extra": [
+          "AMOUNT"
+        ],
+        "miss": [
+          "AMOUNT partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 207,
+        "extra": [],
+        "miss": [
+          "AMOUNT absent",
+          "AMOUNT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 210,
+        "extra": [
+          "AMOUNT"
+        ],
+        "miss": [
+          "AMOUNT partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 212,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ORG covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 217,
+        "extra": [],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 218,
+        "extra": [],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 219,
+        "extra": [
+          "ORG"
+        ],
+        "miss": [
+          "ORG partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 226,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "LOCATION covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 241,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 244,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 247,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 248,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 249,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 255,
+        "extra": [
+          "ADDRESS",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 260,
+        "extra": [
+          "ADDRESS",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 265,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 266,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 267,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 268,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 281,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 298,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 301,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "holdout.before": {
+    "sources": {
+      "model": {
+        "extra": 17,
+        "miss": 9
+      },
+      "heuristic": {
+        "extra": 11,
+        "miss": 3
+      },
+      "rule": {
+        "extra": 3,
+        "miss": 3
+      },
+      "mixed": {
+        "extra": 20,
+        "miss": 21
+      },
+      "none": {
+        "extra": 0,
+        "miss": 10
+      }
+    },
+    "misses": {
+      "covered": 29,
+      "partial": 7,
+      "absent": 10,
+      "exposed": 17
+    },
+    "errors": [
+      {
+        "line": 14,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 22,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 27,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 28,
+        "extra": [
+          "PERSON",
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 29,
+        "extra": [
+          "PERSON",
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 43,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [
+          "EMAIL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 62,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 65,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 69,
+        "extra": [
+          "PHONE"
+        ],
+        "miss": [
+          "PHONE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 77,
+        "extra": [
+          "ADDRESS",
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 88,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered",
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 89,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 96,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 110,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "SSN covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 111,
+        "extra": [
+          "SSN"
+        ],
+        "miss": [
+          "SSN covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 115,
+        "extra": [
+          "ORG"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 116,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 127,
+        "extra": [
+          "BANK"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 129,
+        "extra": [
+          "ORG",
+          "BANK"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 132,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 133,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 138,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "PASSPORT covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 144,
+        "extra": [],
+        "miss": [
+          "PASSPORT absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 154,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "STUDENT covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 156,
+        "extra": [
+          "IDENTIFIER",
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "STUDENT covered",
+          "STUDENT covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 162,
+        "extra": [
+          "EMPLOYEE"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 164,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 165,
+        "extra": [
+          "SSN"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 168,
+        "extra": [
+          "IP"
+        ],
+        "miss": [
+          "IP covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 169,
+        "extra": [
+          "IP"
+        ],
+        "miss": [
+          "IP covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 172,
+        "extra": [
+          "IP"
+        ],
+        "miss": [
+          "IP covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 175,
+        "extra": [
+          "IP"
+        ],
+        "miss": [
+          "IP covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 185,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 196,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 206,
+        "extra": [
+          "AMOUNT"
+        ],
+        "miss": [
+          "AMOUNT partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 207,
+        "extra": [],
+        "miss": [
+          "AMOUNT absent",
+          "AMOUNT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 210,
+        "extra": [
+          "AMOUNT"
+        ],
+        "miss": [
+          "AMOUNT partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 212,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ORG covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 218,
+        "extra": [],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 219,
+        "extra": [
+          "ORG",
+          "ORG"
+        ],
+        "miss": [
+          "ORG partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 226,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "LOCATION covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 241,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "MEDICAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 244,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 247,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 248,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 250,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [
+          "EMAIL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 252,
+        "extra": [
+          "EMPLOYEE"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 264,
+        "extra": [
+          "BANK"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 265,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 267,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 278,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 281,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 298,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 301,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "holdout.rules": {
+    "sources": {
+      "model": {
+        "extra": 0,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 2,
+        "miss": 1
+      },
+      "rule": {
+        "extra": 2,
+        "miss": 2
+      },
+      "mixed": {
+        "extra": 1,
+        "miss": 1
+      },
+      "none": {
+        "extra": 0,
+        "miss": 18
+      }
+    },
+    "misses": {
+      "covered": 1,
+      "partial": 3,
+      "absent": 18,
+      "exposed": 21
+    },
+    "errors": [
+      {
+        "line": 6,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 10,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 13,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 17,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 20,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 30,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 31,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 32,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 33,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 38,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 39,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 40,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 68,
+        "extra": [],
+        "miss": [
+          "PHONE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 78,
+        "extra": [
+          "ADDRESS",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 79,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 89,
+        "extra": [],
+        "miss": [
+          "ADDRESS absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 98,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 99,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 165,
+        "extra": [
+          "SSN"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 217,
+        "extra": [],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 249,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 265,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "holdout.v2": {
+    "sources": {
+      "model": {
+        "extra": 1,
+        "miss": 1
+      },
+      "heuristic": {
+        "extra": 0,
+        "miss": 0
+      },
+      "rule": {
+        "extra": 1,
+        "miss": 1
+      },
+      "mixed": {
+        "extra": 0,
+        "miss": 0
+      },
+      "none": {
+        "extra": 0,
+        "miss": 1
+      }
+    },
+    "misses": {
+      "covered": 2,
+      "partial": 0,
+      "absent": 1,
+      "exposed": 1
+    },
+    "errors": [
+      {
+        "line": 89,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 165,
+        "extra": [
+          "SSN"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 265,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "fresh.beforeRules": {
+    "sources": {
+      "model": {
+        "extra": 0,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 21,
+        "miss": 10
+      },
+      "rule": {
+        "extra": 5,
+        "miss": 4
+      },
+      "mixed": {
+        "extra": 3,
+        "miss": 4
+      },
+      "none": {
+        "extra": 0,
+        "miss": 47
+      }
+    },
+    "misses": {
+      "covered": 5,
+      "partial": 13,
+      "absent": 47,
+      "exposed": 60
+    },
+    "errors": [
+      {
+        "line": 1,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 5,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 6,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 8,
+        "extra": [
+          "PERSON",
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 9,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 10,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 11,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 12,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 14,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 17,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 23,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "EMAIL partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 24,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 29,
+        "extra": [],
+        "miss": [
+          "PHONE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 31,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 32,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 33,
+        "extra": [
+          "ORG",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 34,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 35,
+        "extra": [],
+        "miss": [
+          "ADDRESS absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 36,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 37,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 38,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered",
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 39,
+        "extra": [],
+        "miss": [
+          "ADDRESS absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 40,
+        "extra": [
+          "ADDRESS",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 42,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 45,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 46,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 47,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 50,
+        "extra": [],
+        "miss": [
+          "SSN absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 51,
+        "extra": [],
+        "miss": [
+          "SSN absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 56,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 57,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 59,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 60,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 61,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 62,
+        "extra": [],
+        "miss": [
+          "BANK absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 66,
+        "extra": [],
+        "miss": [
+          "PASSPORT absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 67,
+        "extra": [],
+        "miss": [
+          "PASSPORT absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 68,
+        "extra": [],
+        "miss": [
+          "PASSPORT absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 69,
+        "extra": [],
+        "miss": [
+          "PASSPORT absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 71,
+        "extra": [],
+        "miss": [
+          "STUDENT absent",
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 73,
+        "extra": [],
+        "miss": [
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 74,
+        "extra": [],
+        "miss": [
+          "EMPLOYEE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 75,
+        "extra": [],
+        "miss": [
+          "EMPLOYEE absent",
+          "EMPLOYEE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 76,
+        "extra": [],
+        "miss": [
+          "EMPLOYEE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 77,
+        "extra": [],
+        "miss": [
+          "EMPLOYEE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 78,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 79,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 80,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 81,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 88,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 91,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 93,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 94,
+        "extra": [],
+        "miss": [
+          "AMOUNT absent",
+          "AMOUNT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 96,
+        "extra": [],
+        "miss": [
+          "AMOUNT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 100,
+        "extra": [
+          "AMOUNT"
+        ],
+        "miss": [
+          "AMOUNT partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 102,
+        "extra": [
+          "PERSON",
+          "ORG"
+        ],
+        "miss": [
+          "ORG partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 103,
+        "extra": [],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 104,
+        "extra": [],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 106,
+        "extra": [
+          "ORG"
+        ],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 109,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 113,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 114,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 115,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 117,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 119,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 124,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 133,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 134,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "fresh.before": {
+    "sources": {
+      "model": {
+        "extra": 27,
+        "miss": 20
+      },
+      "heuristic": {
+        "extra": 4,
+        "miss": 0
+      },
+      "rule": {
+        "extra": 3,
+        "miss": 2
+      },
+      "mixed": {
+        "extra": 16,
+        "miss": 15
+      },
+      "none": {
+        "extra": 0,
+        "miss": 10
+      }
+    },
+    "misses": {
+      "covered": 32,
+      "partial": 5,
+      "absent": 10,
+      "exposed": 15
+    },
+    "errors": [
+      {
+        "line": 4,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 5,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 6,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 14,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 17,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 19,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [
+          "EMAIL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 23,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [
+          "EMAIL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 24,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 31,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 32,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 35,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 38,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered",
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 46,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 50,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "SSN covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 51,
+        "extra": [],
+        "miss": [
+          "SSN absent"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 56,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 57,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 59,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 60,
+        "extra": [
+          "PHONE"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 61,
+        "extra": [
+          "IDENTIFIER",
+          "IDENTIFIER",
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "BANK partial"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 62,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "BANK covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 66,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "PASSPORT covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 67,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "PASSPORT covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 68,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "PASSPORT covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 69,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "PASSPORT covered"
+        ],
+        "missedBlock": true,
+        "extraBlock": false
+      },
+      {
+        "line": 71,
+        "extra": [
+          "IDENTIFIER",
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "STUDENT covered",
+          "STUDENT covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 73,
+        "extra": [],
+        "miss": [
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 74,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 75,
+        "extra": [
+          "IDENTIFIER",
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "EMPLOYEE covered",
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 76,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 77,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 82,
+        "extra": [
+          "IP"
+        ],
+        "miss": [
+          "IP covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 83,
+        "extra": [
+          "IP"
+        ],
+        "miss": [
+          "IP covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 88,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 91,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 93,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 94,
+        "extra": [],
+        "miss": [
+          "AMOUNT absent",
+          "AMOUNT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 96,
+        "extra": [],
+        "miss": [
+          "AMOUNT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 100,
+        "extra": [
+          "AMOUNT"
+        ],
+        "miss": [
+          "AMOUNT partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 103,
+        "extra": [
+          "EMAIL",
+          "EMAIL"
+        ],
+        "miss": [
+          "ORG partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 106,
+        "extra": [
+          "ORG",
+          "LOCATION"
+        ],
+        "miss": [
+          "ORG covered",
+          "LOCATION covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 109,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 113,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 114,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 115,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 117,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 119,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 122,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 124,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 131,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 133,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 134,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 144,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  },
+  "fresh.rules": {
+    "sources": {
+      "model": {
+        "extra": 0,
+        "miss": 0
+      },
+      "heuristic": {
+        "extra": 12,
+        "miss": 8
+      },
+      "rule": {
+        "extra": 4,
+        "miss": 3
+      },
+      "mixed": {
+        "extra": 0,
+        "miss": 0
+      },
+      "none": {
+        "extra": 0,
+        "miss": 19
+      }
+    },
+    "misses": {
+      "covered": 1,
+      "partial": 10,
+      "absent": 19,
+      "exposed": 28
+    },
+    "errors": [
+      {
+        "line": 1,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 5,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 6,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 8,
+        "extra": [
+          "PERSON",
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 9,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 10,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 12,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 14,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 23,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "EMAIL partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 24,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 29,
+        "extra": [],
+        "miss": [
+          "PHONE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 32,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 33,
+        "extra": [
+          "ORG",
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 34,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 37,
+        "extra": [
+          "LOCATION"
+        ],
+        "miss": [
+          "ADDRESS partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 39,
+        "extra": [],
+        "miss": [
+          "ADDRESS absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 42,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 46,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 47,
+        "extra": [],
+        "miss": [
+          "DOB absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 71,
+        "extra": [],
+        "miss": [
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 73,
+        "extra": [],
+        "miss": [
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 76,
+        "extra": [],
+        "miss": [
+          "EMPLOYEE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 77,
+        "extra": [],
+        "miss": [
+          "EMPLOYEE absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 81,
+        "extra": [],
+        "miss": [
+          "IDENTIFIER absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 90,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 91,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 103,
+        "extra": [],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 104,
+        "extra": [
+          "ORG"
+        ],
+        "miss": [
+          "ORG partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 106,
+        "extra": [
+          "ORG"
+        ],
+        "miss": [
+          "ORG absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 109,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 114,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 124,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": true
+      }
+    ]
+  },
+  "fresh.v2": {
+    "sources": {
+      "model": {
+        "extra": 11,
+        "miss": 7
+      },
+      "heuristic": {
+        "extra": 1,
+        "miss": 0
+      },
+      "rule": {
+        "extra": 1,
+        "miss": 0
+      },
+      "mixed": {
+        "extra": 9,
+        "miss": 10
+      },
+      "none": {
+        "extra": 0,
+        "miss": 4
+      }
+    },
+    "misses": {
+      "covered": 14,
+      "partial": 3,
+      "absent": 4,
+      "exposed": 6
+    },
+    "errors": [
+      {
+        "line": 4,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 5,
+        "extra": [],
+        "miss": [
+          "PERSON absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 6,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 14,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 23,
+        "extra": [
+          "EMAIL"
+        ],
+        "miss": [
+          "EMAIL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 24,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 32,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 35,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 38,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [
+          "ADDRESS covered",
+          "ADDRESS covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 46,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "PERSON covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 71,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "STUDENT covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 73,
+        "extra": [],
+        "miss": [
+          "STUDENT absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 76,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 77,
+        "extra": [
+          "IDENTIFIER"
+        ],
+        "miss": [
+          "EMPLOYEE covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 90,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 91,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [
+          "CREDENTIAL covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 103,
+        "extra": [
+          "EMAIL",
+          "EMAIL"
+        ],
+        "miss": [
+          "ORG partial"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 105,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [
+          "LOCATION covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 106,
+        "extra": [
+          "ORG",
+          "ORG"
+        ],
+        "miss": [
+          "ORG covered",
+          "LOCATION covered"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 109,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 114,
+        "extra": [],
+        "miss": [
+          "MEDICAL absent"
+        ],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 122,
+        "extra": [
+          "PERSON"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      },
+      {
+        "line": 124,
+        "extra": [
+          "CREDENTIAL"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": true
+      },
+      {
+        "line": 131,
+        "extra": [
+          "ADDRESS"
+        ],
+        "miss": [],
+        "missedBlock": false,
+        "extraBlock": false
+      }
+    ]
+  }
+}

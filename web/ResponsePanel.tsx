@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useDetection } from "./inference";
+import { useMemo, useState } from "react";
 import {
   MessageSquareText,
   ClipboardPaste,
@@ -7,7 +8,12 @@ import {
   EyeOff,
 } from "lucide-react";
 import { simulate, buildRequest } from "../core/provider";
-import { restore, validateReply, type Run } from "../core/protect";
+import {
+  replyContext,
+  restore,
+  validateReply,
+  type Run,
+} from "../core/protect";
 
 export function ResponsePanel({
   run,
@@ -20,7 +26,13 @@ export function ResponsePanel({
   const [reply, setReply] = useState("");
   const [selected, choose] = useState<string[]>([]);
   const [revealed, reveal] = useState("");
-  const validation = reply && run ? validateReply(reply, run.values) : null;
+  const context = useMemo(() => ({ text: replyContext(reply) }), [reply]);
+  const { pending, spans } = useDetection(
+    context,
+    source === "Simulated reply" ? 0 : 180,
+  );
+  const validation =
+    reply && run && !pending ? validateReply(reply, run.values, spans) : null;
   function edit(value: string) {
     setReply(value);
     choose([]);
@@ -77,6 +89,7 @@ export function ResponsePanel({
             />
           </label>
           <div role="status">
+            {pending && <p>Checking reply locally…</p>}
             {validation?.error && <p className="danger">{validation.error}</p>}
             {!!validation?.missing && (
               <p className="warning">
@@ -114,7 +127,9 @@ export function ResponsePanel({
                 className="primary"
                 disabled={!selected.length}
                 onClick={() =>
-                  reveal(revealed ? "" : restore(reply, run.values, selected))
+                  reveal(
+                    revealed ? "" : restore(reply, run.values, selected, spans),
+                  )
                 }
               >
                 {revealed ? <EyeOff /> : <Eye />}

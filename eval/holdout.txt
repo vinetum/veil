@@ -1,0 +1,308 @@
+Please email {PERSON:Aarav Menon} before the next review.
+Send the slide deck to {PERSON:İpek Yılmaz}, please.
+My tutor is {PERSON:Łukasz Wiśniewski}.
+Could you thank {PERSON:Ana María Ríos} for the notes?
+Here is the lead designer, {PERSON:Jean-Luc Fournier}.
+The new student is {PERSON:Ngozi Chukwu}.
+I interviewed {PERSON:Omar Al-Hassan} last week.
+👋 {PERSON:Zoë O'Neill} joined the call.
+Ask {PERSON:Chloé Dubois} about the budget.
+The reference was provided by {PERSON:Đặng Thị Lan}.
+Please welcome {PERSON:Mei-Ling Huang}!
+Who can cover for {PERSON:Søren Møller}?
+Sign this as {PERSON:Thandiwe Nkosi}.
+Attendees include {PERSON:Kofi Boateng} and {PERSON:Camila Borges}.
+The speaker is {PERSON:D'Andre Brooks}.
+Client — {PERSON:Leila Ben Salah}.
+Is {PERSON:Jae-min Park} free at noon?
+Message {PERSON:María-José Vega} after class.
+Copy {PERSON:Farah Al Mansouri} on the letter.
+Prepare a badge for {PERSON:J. P. Novak}.
+my name is {PERSON:rafael silva} and i just joined.
+send the file to {PERSON:priya kapoor} today.
+The request came from {PERSON:mei chen}.
+{PERSON:amina diallo} needs a replacement badge.
+my contact is {PERSON:gabriel costa} (evenings only).
+name: {PERSON:oskar lindström}
+Her full name is {PERSON:rin takahashi}.
+Can you reach {PERSON:joão da costa}?
+contact {PERSON:aliya khan} re the workshop
+The participant signed as {PERSON:K. N. Rao}.
+I am {PERSON:佐藤葵}. Please confirm receipt.
+Please call {PERSON:陈晓雨} tomorrow.
+A message from {PERSON:محمد حسن} arrived.
+Reviewer: {PERSON:Елена Морозова}.
+Responde a {PERSON:Lucía Campos} hoy.
+Ich heiße {PERSON:Felix Weber}.
+Je m'appelle {PERSON:Inès Petit}.
+私の名前は{PERSON:鈴木太郎}です。
+मेरा नाम {PERSON:अनया शर्मा} है।
+제 이름은 {PERSON:박서연}입니다.
+Please forward this to {EMAIL:hello+demo@example.com}.
+Login e-mail — {EMAIL:sample.user@example.net}.
+Reply to ({EMAIL:office@sub.example.org}) instead.
+User <{EMAIL:WAVE_7@EXAMPLE.ORG}> needs a copy.
+CC {EMAIL:news@example.net}; BCC {EMAIL:work@example.com}.
+My backup is {EMAIL:anna-k@example.org}!
+{EMAIL:team.8+tag@north.example.com} is on leave.
+Tell {PERSON:Mira Patel} at {EMAIL:mira.p@example.net}.
+E-mail: {EMAIL:o'neal@example.com}.
+The address is {EMAIL:support%desk@example.org}, right?
+Please delete {EMAIL:sam@example.org} from the invite to {EMAIL:sam@example.org}.
+Reset the account for {EMAIL:first_last@example.com}.
+📨 {EMAIL:help@help.example.net} → {EMAIL:staff@example.net}
+Please ring {PHONE:+44 7700 900123} this afternoon.
+My alternate is {PHONE:+1 (646) 555-0161}.
+Mobile: {PHONE:07700 900456}.
+Call {PHONE:+61 491 570 006} or leave a message.
+Reach us on {PHONE:0044 7700 900789}.
+Do not print the extension for {PHONE:(206) 555 0188} ext. 23.
+After hours, dial {PHONE:303.555.0120}.
+Our number is {PHONE:2025550193}.
+The entry reads TEL {PHONE:+44-20-7946-0137}.
+Contact the trial line at {PHONE:+33 1 99 00 01 42}.
+WhatsApp {PHONE:+49 30 23125 000}.
+Archive {PHONE:+81 3 0000 0101} as an example.
+Please format {PHONE:+91 00000 00110} for a card.
+Call {PHONE:1-212-555-0185} before 10.
+Please replace {PHONE:555-0142} in the footer.
+phone={PHONE:415 555 0177}; no texts.
+SMS {PHONE:+44 (0)7700 900801} only.
+Try {PHONE:+1 202 555 0109}, then {PHONE:+1 202 555 0110}.
+Ship to {ADDRESS:66 Fictional Lane}.
+My home is {ADDRESS:302 Example Street, Apt 6}.
+Return address: {ADDRESS:P.O. Box 12345}.
+Meet at {ADDRESS:84 Sample Boulevard, Unit 12}.
+Deliver to {ADDRESS:17 W Placeholder Ave}.
+Mail the award to {ADDRESS:12 Indigo Way, Testville, NY 00000}.
+New address — {ADDRESS:9 Willow Example Road, London SW1A 0AA}.
+I live at {ADDRESS:Flat 4, 28 Demo Close}.
+My address is {ADDRESS:21 rue Imaginaire, 75000 Paris}.
+We moved to {ADDRESS:Musterstraße 12, 00000 Berlin}.
+Send a parcel to {ADDRESS:1250 Paper Trail Drive}.
+Change the location to {ADDRESS:42 Example Rd., Suite 110}.
+Home address: {ADDRESS:003 Briar Fiction Court}.
+Drop off the package at {ADDRESS:7B Demo Terrace}.
+billing: {ADDRESS:160 Sample Plaza, Unit B}
+Address on file is {ADDRESS:PO Box 709}, not the office.
+{ADDRESS:77 Mock Street} and {ADDRESS:78 Mock Street} share a driveway.
+〒000-0000 {ADDRESS:東京都架空区例町1-2-3}
+DOB: {DOB:1997-02-14}.
+My birthday is {DOB:April 9, 1987}.
+born on {DOB:12 July 2001}
+The record lists date of birth {DOB:07/03/1975}.
+Birthdate={DOB:2004.12.02}
+Born {DOB:June 3rd, 1990}, now retired.
+D.O.B. {DOB:09-17-1982}
+Their birth date is {DOB:1/5/99}.
+Born in {DOB:1984}.
+DOB — {DOB:15 Mar 1998}
+fecha de nacimiento: {DOB:2002-11-30}
+I was born on {DOB:3rd May 1994}.
+Patient {PERSON:Sana Noor}, DOB {DOB:2010-06-07}.
+SSN {SSN:000-01-0002} is synthetic.
+Use {SSN:000 11 0019} only for the mock-up.
+The SSN field contains {SSN:000220031}.
+Check last year’s entry ({SSN:000-03-1234}).
+ssn={SSN:000-51-9020}; delete it.
+The test identifier reads {SSN:000 74 0808}.
+Remove {SSN:000-16-2020} and {SSN:000-17-2021}.
+social security number: {SSN:000.18.7251}
+This spreadsheet contains {SSN:000-90-1212} twice — {SSN:000-90-1212}.
+The mock social security # is {SSN:000 31 8005}.
+Pay with test number {CARD:4111111111111111}.
+Billing card: {CARD:4242 4242 4242 4242}.
+Sandbox Visa {CARD:4012-8888-8888-1881}.
+Try {CARD:5555 5555 5555 4444} after checkout.
+For testing use {CARD:378282246310005} only.
+Amex test: {CARD:3714 496353 98431}.
+The number is {CARD:6011 1111 1111 1117}.
+Use {CARD:3530111333300000} in the sandbox.
+Mock card {CARD:3056-9309-0259-04}.
+{CARD:4000 0000 0000 0002} should be declined.
+Card on the mock form is {CARD:4000000000003220}.
+Send {CARD:4242-4242-4242-4242} to {EMAIL:payments@example.net}.
+The bank account number is {BANK:00000210077}.
+Routing number: {BANK:000000019}.
+acct # {BANK:0002 1133 4488}
+Deposit into account {BANK:0007182900}.
+Mock bank account={BANK:000-191-0991}.
+IBAN: {BANK:GB00 TEST 0000 0000 0000 01}.
+account no. {BANK:000222333444}
+Use a/c {BANK:000011990023} for the refund.
+My checking account ends with {BANK:0028}.
+Savings account ID {BANK:000060001}.
+Move {AMOUNT:$800} to account {BANK:0000002277}.
+Payment routing: {BANK:000 000 224}.
+passport no. {PASSPORT:X00001234}
+Document type passport, number {PASSPORT:ZZ001129}.
+Travel form passport: {PASSPORT:QX001267}.
+My passport is {PASSPORT:K00005091}.
+Add passport # {PASSPORT:000011223}.
+Passport ID={PASSPORT:T00-12551}.
+Her passport number is {PASSPORT:AA000077}.
+Renew {PASSPORT:Z0000999} (passport) next spring.
+Passport number: {PASSPORT:DEMO14078}, expires 2030.
+PASSPORT {PASSPORT:P00008080} copied twice.
+My student ID is {STUDENT:UNI-08123}.
+student_number={STUDENT:00004127}
+Campus ID {STUDENT:C-00772} is invalid.
+School record for student # {STUDENT:00112}.
+The pupil number is {STUDENT:HX00218}.
+University ID: {STUDENT:U000066}.
+Student ID {STUDENT:001-009-120} is a test.
+Matriculation no. {STUDENT:M000110}.
+student id: {STUDENT:st-02914} (new)
+Please change my student number from {STUDENT:009013} to {STUDENT:009014}.
+My employee ID is {EMPLOYEE:EMP-02192}.
+Staff no. {EMPLOYEE:000728}.
+emp_id={EMPLOYEE:E004919}
+Worker number: {EMPLOYEE:8800-TEST}.
+Badge ID {EMPLOYEE:DEMO031} was replaced.
+employee # {EMPLOYEE:00022019}
+Employee ID {EMPLOYEE:X9F2-011}, team 3.
+My payroll ID is {EMPLOYEE:EMP00334}.
+Staff ID: {EMPLOYEE:000-55-2990}
+Employee no {EMPLOYEE:AB0001}. Access expires Friday.
+Connect from {IP:192.0.2.16} port 443.
+Client IP={IP:198.51.100.91}.
+The request came from {IP:203.0.113.74}:8080.
+Block {IP:192.0.2.128}/25.
+Trace {IP:2001:db8::ff00:42:8329} in the notes.
+Gateway [{IP:2001:db8:0:1::10}]:443.
+Use the local loopback {IP:::1}.
+List {IP:192.0.2.1}, {IP:192.0.2.2} and {IP:192.0.2.3}.
+IPv6 example {IP:2001:0db8:0000:0000:0000:0000:0000:0001}.
+DNS returned {IP:198.51.100.5} for example.org.
+{IP:203.0.113.99} failed a health check.
+Send {IP:2001:DB8::7} to the network team.
+The old value was {CREDENTIAL:api_key=SAMPLE_REDACT_ME}
+Remove {CREDENTIAL:password: "SYNTHETIC ONLY"} now.
+{CREDENTIAL:access-token = DEMO_TOKEN_ONLY} should not be logged.
+Use {CREDENTIAL:client_secret='EXAMPLE ONLY'} for training.
+Rotate the {CREDENTIAL:api key is NOT_A_REAL_KEY} today.
+{CREDENTIAL:passphrase: FAKE_PASSWORD_ONLY}
+Never print {CREDENTIAL:refresh_token=ONLY_A_TEST}.
+Header {CREDENTIAL:Bearer DEMO_VALUE_FOR_TESTS} detected.
+{CREDENTIAL:secret = FICTIONAL} in the mock file.
+The fake key is {CREDENTIAL:sk-proj-DEMO_ONLY_NO_ACCESS_000}.
+Note {CREDENTIAL:auth_token: EXAMPLE_TOKEN_ONLY} and close.
+Set {CREDENTIAL:api_token=TEST_TOKEN_42} in this fictional example.
+{CREDENTIAL:passwd=SYNTHETIC_ONLY}
+The mock assignment reads {CREDENTIAL:token = "DUMMY TEST"}.
+Annual salary: {AMOUNT:98000}.
+He earns {AMOUNT:75k} a year.
+Gross pay is {AMOUNT:$120,000.00} before deductions.
+The grant totals {AMOUNT:€18.250,75}.
+We approved {AMOUNT:£1,200} per month.
+Revenue is {AMOUNT:USD 2.4m}.
+They requested {AMOUNT:25 dollars} in change.
+Charge {AMOUNT:INR 45,000} at checkout.
+My compensation is {AMOUNT:115000} per year.
+The offer was {AMOUNT:₹9,50,000}.
+A refund of {AMOUNT:88.50 EUR} is pending.
+Expect {AMOUNT:¥2400} for delivery.
+I owe {AMOUNT:forty-five pounds}.
+Pay {AMOUNT:two hundred and five dollars} now.
+The salary range is {AMOUNT:90k} to {AMOUNT:120k}.
+Cost: {AMOUNT:CAD 4 500}.
+We budgeted {AMOUNT:$9} for lunch and {AMOUNT:$11} for dinner.
+The total is {AMOUNT:CHF 1'400.50} including delivery.
+I work for {ORG:Maple Signal Labs}.
+The customer works at {ORG:Blue River Foundation}.
+My employer is {ORG:Glass Finch LLC}.
+I joined {ORG:North Pine University} last autumn.
+The clinic is part of {ORG:Example Harbor Hospital}.
+New vendor — {ORG:Snowline GmbH}.
+My firm is {ORG:Étoile Studio}.
+Our nonprofit is {ORG:Small Lantern Trust}.
+employee of {ORG:northwind systems ltd}
+Escalate the bill to {ORG:Pebble Works Inc}.
+The tenant signed on behalf of {ORG:Sunbeam Technologies}.
+A director at {ORG:Harbor View Corporation} resigned.
+We met in {LOCATION:Oslo} last spring.
+I live near {LOCATION:Buenos Aires}.
+Visiting {LOCATION:Hanoi} next week.
+home city: {LOCATION:taipei}
+She lives in {LOCATION:Kraków}.
+Move the support group to {LOCATION:Hyderabad}.
+I'm from {LOCATION:Wellington}, originally.
+Our office is in {LOCATION:Seoul}.
+He relocated from {LOCATION:Cairo} to {LOCATION:Nairobi}.
+The event takes place in {LOCATION:Mexico City}.
+I am based in {LOCATION:Reykjavík}.
+Travel itinerary — {LOCATION:Lisbon} via {LOCATION:Madrid}.
+The patient has {MEDICAL:asthma}.
+MRN: {MEDICAL:MR0000188} is pending review.
+Diagnosis: {MEDICAL:hypertension}.
+I was diagnosed with {MEDICAL:type 1 diabetes}.
+Allergic to {MEDICAL:penicillin} since childhood.
+The file shows a history of {MEDICAL:depression}.
+My medical record number is {MEDICAL:00082115}.
+Update patient ID {MEDICAL:PX-2245}.
+She is being treated for {MEDICAL:epilepsy}.
+The patient has {MEDICAL:chronic kidney disease}.
+I have {MEDICAL:migraines}.
+Condition = {MEDICAL:multiple sclerosis}.
+Diagnosis: {MEDICAL:bipolar disorder}. Follow up in May.
+My test results confirmed {MEDICAL:anemia}.
+Patient {PERSON:Imani Fox} has MRN {MEDICAL:DEM-129} and DOB {DOB:1991-04-08}.
+Forward to {PERSON:Tomás Díaz} at {EMAIL:td@example.org} in {LOCATION:Lima}.
+{PERSON:Nadia Bashir} joined {ORG:Sandpiper Labs} in {LOCATION:Edinburgh}.
+Print a badge for {PERSON:Kai Nguyen} (employee ID {EMPLOYEE:KX-028}).
+DOB {DOB:02/09/1996}; passport {PASSPORT:V0000312}; phone {PHONE:212-555-0110}.
+Archive {CREDENTIAL:secret=demo@example.com} before notifying {EMAIL:example@example.net}.
+{PERSON:Olga Petrov} lives at {ADDRESS:12 Fable Street, Toronto, ON A0A 0A0}.
+Report salary {AMOUNT:£65,000} for {PERSON:Wei Zhang}.
+Call {PHONE:+44 7700 900542} about invoice INV-9912 for {AMOUNT:£41.90}.
+{PERSON:Renata Costa} emailed {PERSON:Renata Costa} via {EMAIL:renata@example.net}.
+Delete both copies of {IP:192.0.2.17} and {IP:192.0.2.17}.
+I live at {ADDRESS:815 Example Avenue, Boston, MA 00000}. Phone: {PHONE:617-555-0153}.
+student ID {STUDENT:U00311}, full name {PERSON:amira said}, address {ADDRESS:3 Test Road}.
+My account number {BANK:000-02-1100} looks like an SSN.
+{PERSON:Leo Martins} was born on {DOB:1988-05-10} in {LOCATION:Porto}.
+Transfer {AMOUNT:$95} from bank account {BANK:0001224401} to {ORG:Planet Paper LLC}.
+Draft a note for {PERSON:Mary Chen}, employee number {EMPLOYEE:EMP-071}, about {MEDICAL:asthma}.
+My identifier is {IDENTIFIER:ZX002-91} and my email is {EMAIL:staff+id@example.org}.
+National ID: {IDENTIFIER:DEMO-37021}.
+Driver’s license number {IDENTIFIER:X00041008} expires soon.
+Explain how to center a div with CSS.
+Which port should a local server use?
+The meeting moved to 10/12/2027.
+Compare the numbers 12, 18 and 42.
+What does a valid email address look like?
+Write a unit test for an empty list.
+A card has four suits in this game.
+Explain passport renewal in general terms.
+The sample checksum fails for 5555 5555 5555 4443.
+Is 999.600.300.1 a valid IP address?
+Status code 404 means the file is missing.
+Differentiate a function of two variables.
+Our launch code name is Violet Comet.
+The release is scheduled for June 12, 2028.
+Do I need a phone to use this app?
+Account settings are in the menu.
+The token count is 512.
+Compare version 2.3.19 to version 3.0.1.
+Please list the months from March to May.
+Student IDs must be unique across classes.
+A password should be difficult to guess.
+This section describes salary negotiation.
+The latest build took 123456 milliseconds.
+Do not include any credentials in the response.
+Can a browser run a model offline?
+The class is named Person and has two fields.
+The branch is feature/local-only.
+Add eight cups of water.
+Run the query with LIMIT 1000.
+April is the name of the new release.
+Draft three headlines about public transit.
+Can a bank account have multiple owners?
+Our imaginary mascot is called Max.
+Build number 202610081234 is available.
+The medical lecture covers diabetes and asthma.
+A router may have more than one interface.
+Is the placeholder [name] in the wrong place?
+Compare a red apple with an orange.
+Please anonymize a generic incident report.
+Turn the lights on at 07:30.

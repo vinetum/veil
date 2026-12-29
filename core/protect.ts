@@ -11,7 +11,52 @@ import {
 
 export type Policy = "balanced" | "strict";
 export type Decision = "allow" | "mask" | "block";
+export const presets = {
+  general: {
+    name: "General",
+    block: [],
+    help: "Mask personal details. Block credentials, SSNs, cards, bank accounts and passports.",
+  },
+  financial: {
+    name: "Financial",
+    block: ["AMOUNT"],
+    help: "Also block amounts and salaries.",
+  },
+  healthcare: {
+    name: "Healthcare",
+    block: ["MEDICAL", "DOB"],
+    help: "Also block medical findings and birth dates.",
+  },
+  developer: {
+    name: "Developer",
+    block: ["IP", "EMPLOYEE"],
+    help: "Also block IP addresses and employee IDs.",
+  },
+} satisfies Record<string, { name: string; block: Category[]; help: string }>;
+export type Preset = keyof typeof presets;
+export type Preferences = {
+  preset: Preset;
+  disabled: Category[];
+  ignored: string[];
+};
+export const defaults: Preferences = {
+  preset: "general",
+  disabled: [],
+  ignored: [],
+};
 const balanced = {
+  CARD: "block",
+  BANK: "block",
+  PASSPORT: "block",
+  IP: "mask",
+  MEDICAL: "mask",
+  EMPLOYEE: "mask",
+  STUDENT: "mask",
+  DOB: "mask",
+  ORG: "mask",
+  LOCATION: "mask",
+  ADDRESS: "mask",
+  IDENTIFIER: "mask",
   PERSON: "mask",
   EMAIL: "mask",
   AMOUNT: "mask",
@@ -25,6 +70,18 @@ export const policies: Record<Policy, Record<Category, "mask" | "block">> = {
   strict: { ...balanced, AMOUNT: "block", PHONE: "block" },
 };
 export const labels: Record<Category, string> = {
+  CARD: "Card",
+  BANK: "Bank account",
+  PASSPORT: "Passport",
+  IP: "IP address",
+  MEDICAL: "Medical",
+  EMPLOYEE: "Employee ID",
+  STUDENT: "Student ID",
+  DOB: "Birth date",
+  ORG: "Organization",
+  LOCATION: "Location",
+  ADDRESS: "Address",
+  IDENTIFIER: "Other ID",
   PERSON: "Person",
   AMOUNT: "Amount",
   EMAIL: "Email",
@@ -33,20 +90,27 @@ export const labels: Record<Category, string> = {
   CREDENTIAL: "Credential",
   SSN: "SSN",
 };
+export function blocks(type: Category, policy: Policy, preset: Preset) {
+  const extra: readonly Category[] = presets[preset].block;
+  return policies[policy][type] === "block" || extra.includes(type);
+}
+export const findingKey = (span: Span) =>
+  span.type + ":" + span.start + ":" + span.end;
 export function applyPolicy(
   spans: Span[],
   policy: Policy,
+  preset: Preset = "general",
 ): { decision: Decision; reason: string } {
   if (policy !== "balanced" && policy !== "strict")
     throw new InputError("Choose Balanced or Strict.");
   const blocked = categories.filter(
     (type) =>
-      policies[policy][type] === "block" && spans.some((s) => s.type === type),
+      blocks(type, policy, preset) && spans.some((s) => s.type === type),
   );
   if (blocked.length)
     return {
       decision: "block",
-      reason: `The ${policy} policy blocks these findings — ${blocked.map((c) => labels[c]).join(", ")}.`,
+      reason: `The ${presets[preset].name} / ${policy} policy blocks these findings — ${blocked.map((c) => labels[c]).join(", ")}.`,
     };
   if (spans.length)
     return {
@@ -60,9 +124,18 @@ export function applyPolicy(
 }
 
 // Reserve token-like fragments too, so broken brackets cannot silently pass as prose.
-const tokenLike =
-  /\[\s*(?:person|amount|email|phone|manual|ssn|credential)(?:\b|_)|\[\s*[a-z]+[ _:-]+\d|(?:person|amount|email|phone|manual|ssn|credential)_\d|[a-z]+_\d+_[\w-]*|_\d+_[a-f0-9]{8}/i;
+const categoryPattern = `(?:${categories.join("|")})`;
+const tokenLike = new RegExp(
+  String.raw`\[\s*${categoryPattern}(?:\b|_)|\[\s*[a-z]+[ _:-]+\d|${categoryPattern}_\d|[a-z]+_\d+_[a-f0-9]{8}\b|_\d+_[a-f0-9]{8}`,
+  "i",
+);
+export type Finding = Span & {
+  reasons: string[];
+  action: "mask" | "block" | "visible";
+  locked: boolean;
+};
 export type Run = {
+  findings: Finding[];
   decision: Decision;
   reason: string;
   spans: Span[];
@@ -74,19 +147,57 @@ export function protect(
   text: string,
   policy: Policy,
   manual: Range[] = [],
+  learned: Span[] = [],
+  preferences: Preferences = defaults,
 ): Run {
   checkText(text);
-  if (tokenLike.test(text))
+  const candidates = detect(text, manual, learned);
+  // Evaluate every rule before merging or honoring an exception.
+  const { preset, disabled, ignored } = preferences;
+  const initial = applyPolicy(candidates, policy, preset);
+  // A high-risk finding takes precedence over placeholder syntax in a field label.
+  if (initial.decision !== "block" && tokenLike.test(text))
     throw new InputError(
       "Remove existing Veil tokens before scanning a new prompt.",
     );
-  const candidates = detect(text, manual);
-  const action = applyPolicy(candidates, policy);
-  const spans = resolveOverlaps(text, candidates);
+  const findings = resolveOverlaps(text, candidates).map((span): Finding => {
+    const group = candidates.filter(
+      (c) => c.start < span.end && c.end > span.start,
+    );
+    const blocked = group.some((c) => blocks(c.type, policy, preset));
+    const locked = blocked || group.some((c) => c.type === "MANUAL");
+    // Keep the full union when any overlapping signal still needs protection.
+    const active = group.filter(
+      (c) => !disabled.includes(c.type) || blocks(c.type, policy, preset),
+    );
+    const type =
+      categories.find((t) => active.some((c) => c.type === t)) ?? span.type;
+    const visible =
+      !locked &&
+      (!active.length || ignored.includes(findingKey({ ...span, type })));
+    const reasons = [...new Set(group.map((s) => s.method ?? "Pattern match"))];
+    return {
+      ...span,
+      type,
+      reasons,
+      locked,
+      action: blocked ? "block" : visible ? "visible" : "mask",
+    };
+  });
+  const spans = findings.filter((f) => f.action !== "visible");
+  const action =
+    initial.decision === "block" || spans.length
+      ? initial
+      : findings.length
+        ? {
+            decision: "allow" as const,
+            reason: "All findings excluded. Original text will be visible.",
+          }
+        : initial;
   const counts: Run["counts"] = {};
   for (const { type } of spans) counts[type] = (counts[type] ?? 0) + 1;
   const values = new Map<string, string>();
-  const result = { ...action, spans, counts, values };
+  const result = { ...action, spans, counts, values, findings };
   if (action.decision === "block") return result;
   const id = crypto
     .getRandomValues(new Uint32Array(1))[0]
@@ -113,9 +224,13 @@ export function protect(
 }
 
 const tokenPattern = /\[[A-Z]+_\d+_[A-F0-9]{8}\]/g;
+export function replyContext(text: string) {
+  return text.replace(tokenPattern, " ");
+}
 export function validateReply(
   reply: string,
   values: ReadonlyMap<string, string>,
+  learned: Span[] = [],
 ) {
   const seen = new Set<string>();
   const fail = (error: string) => ({
@@ -135,7 +250,7 @@ export function validateReply(
       seen.add(token);
       return " ";
     });
-    if (tokenLike.test(rest))
+    if (tokenLike.test(rest) || /[a-z]+_\d+_[\w-]*/i.test(rest))
       return fail(
         "Malformed or altered token. Paste the exact protected tokens.",
       );
@@ -143,7 +258,7 @@ export function validateReply(
     const repeatsOriginal = [...values.values()].some((value) =>
       rest.includes(value),
     );
-    if (repeatsOriginal || (rest.trim() && detect(rest).length))
+    if (repeatsOriginal || (rest.trim() && detect(rest, [], learned).length))
       return fail(
         "New sensitive text detected. Remove it before revealing values.",
       );
@@ -158,8 +273,9 @@ export function restore(
   reply: string,
   values: ReadonlyMap<string, string>,
   selected: string[],
+  learned: Span[] = [],
 ) {
-  const check = validateReply(reply, values);
+  const check = validateReply(reply, values, learned);
   if (check.error || selected.some((key) => !check.tokens.includes(key)))
     throw new InputError("Cannot reveal this selection.");
   return reply.replace(tokenPattern, (token) =>
